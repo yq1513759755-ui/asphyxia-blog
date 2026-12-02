@@ -1,2434 +1,688 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Asphyxia's Blog — Quantum Lab Notes</title>
-  <meta name="description" content="物理系博士研究生的数字花园：量子物理、AI 与学术生活。">
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github-dark.min.css">
-  <script defer src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
-  <style>
-    :root {
-      --bg: #eef0f7;
-      --bg-card: #ffffff;
-      --bg-card2: #f3f5fb;
-      --border: rgba(160, 175, 220, 0.55);
-      --border-light: rgba(160, 175, 220, 0.28);
-      --text-primary: #141828;
-      --text-secondary: #3f4663;
-      --text-muted: #7a82a0;
-      --accent: #4a6cf7;
-      --accent-dim: rgba(74, 108, 247, 0.1);
-      --accent2: #9b59f5;
-      --accent2-dim: rgba(155, 89, 245, 0.1);
-      --cyan: #06b6d4;
-      --green: #27ae60;
-      --orange: #ea7c2b;
-      --red: #e53e3e;
-      --glow: 0 0 24px rgba(74, 108, 247, 0.22);
-      --shadow-card: 0 8px 28px rgba(20, 30, 70, 0.06);
-      --shadow-pop: 0 16px 48px rgba(10, 20, 60, 0.14);
-      --canvas-dot: rgba(74, 108, 247, 0.22);
-      --canvas-wave: 74, 108, 247;
-      --canvas-wave2: 155, 89, 245;
-      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-      --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', 'Cascadia Code', Consolas, monospace;
-      --radius: 10px;
-      --radius-lg: 14px;
-      --transition: 0.22s ease;
-      --sidebar-w: 268px;
-      color-scheme: light;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asphyxia · ~/log</title>
+<meta name="description" content="Asphyxia — Physics PhD student at SJTU. Games, films, books, and the occasional post.">
+<meta name="theme-color" content="#0B0D10">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/500.css">
+<style>
+:root{
+  --bg:#0B0D10; --bg-2:#0E1115; --fg:#D9DCE0; --fg-2:#A9AEB6; --muted:#7C838D; --dim:#4C525B;
+  --line:rgba(255,255,255,.075); --line-2:rgba(255,255,255,.13);
+  --accent:#5EEAD4; --accent-dim:rgba(94,234,212,.14);
+  --sans:"Inter","IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --mono:"JetBrains Mono","SFMono-Regular","Menlo","Consolas","Liberation Mono","PingFang SC","Noto Sans SC",monospace;
+  --w:1120px; --t:140ms;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--fg); font-family:var(--sans); font-size:15px; line-height:1.7;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; overflow-x:hidden;
+  font-feature-settings:"cv11","ss01";
+}
+/* lattice */
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px);
+  background-size:28px 28px; background-position:-14px -14px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 30%, #000 30%, transparent 100%);
+          mask-image:radial-gradient(ellipse 90% 70% at 50% 30%, #000 30%, transparent 100%);
+}
+#bg{position:fixed;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%}
+::selection{background:var(--accent);color:#04110f}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--mono)}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 32px}
 
-    [data-theme="dark"] {
-      --bg: #070b14;
-      --bg-card: #0e1424;
-      --bg-card2: #141c30;
-      --border: rgba(110, 130, 190, 0.28);
-      --border-light: rgba(110, 130, 190, 0.14);
-      --text-primary: #e8ecf8;
-      --text-secondary: #aeb6d0;
-      --text-muted: #6f7898;
-      --accent: #6b8cff;
-      --accent-dim: rgba(107, 140, 255, 0.14);
-      --accent2: #b07cff;
-      --accent2-dim: rgba(176, 124, 255, 0.14);
-      --cyan: #22d3ee;
-      --glow: 0 0 28px rgba(107, 140, 255, 0.28);
-      --shadow-card: 0 10px 32px rgba(0, 0, 0, 0.35);
-      --shadow-pop: 0 18px 50px rgba(0, 0, 0, 0.5);
-      --canvas-dot: rgba(107, 140, 255, 0.35);
-      --canvas-wave: 107, 140, 255;
-      --canvas-wave2: 176, 124, 255;
-      color-scheme: dark;
-    }
+/* progress */
+#progress{position:fixed;top:0;left:0;height:1px;width:0;background:var(--accent);z-index:50;opacity:.85}
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+/* nav */
+nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  background:rgba(11,13,16,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:24px}
+.brand{font-family:var(--mono);font-size:13px;color:var(--fg);display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
+.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
+.brand b{font-weight:500}.brand span{color:var(--muted)}
+.nav-links{display:flex;gap:4px;font-family:var(--mono);font-size:12.5px}
+.nav-links a{color:var(--muted);padding:6px 10px;border-radius:6px;transition:color var(--t),background var(--t)}
+.nav-links a:hover{color:var(--fg);background:rgba(255,255,255,.04)}
+.nav-links a i{font-style:normal;color:var(--dim);margin-right:4px}
+.clock{font-family:var(--mono);font-size:12px;color:var(--dim);white-space:nowrap}
+.clock em{font-style:normal;color:var(--muted)}
 
-    body {
-      background: var(--bg);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      font-size: 15px;
-      line-height: 1.7;
-      min-height: 100vh;
-      transition: background var(--transition), color var(--transition);
-    }
+/* hero */
+.hero{position:relative;padding:72px 0 56px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:40px;align-items:center}
+.eyebrow{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.02em;display:flex;align-items:center;gap:10px;margin-bottom:26px}
+.eyebrow .tag{color:var(--accent);border:1px solid rgba(94,234,212,.28);padding:1px 8px;border-radius:999px;font-size:11px}
+h1{font-size:clamp(46px,7vw,84px);line-height:.95;font-weight:600;letter-spacing:-.045em;color:#EEF0F2;margin-bottom:28px}
+h1 .slash{color:var(--dim);font-weight:400}
+.term{font-family:var(--mono);font-size:13.5px;line-height:1.85;color:var(--fg-2);
+  border:1px solid var(--line);border-radius:10px;background:rgba(14,17,21,.7);overflow:hidden;max-width:520px}
+.term-bar{display:flex;align-items:center;gap:6px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:11px;color:var(--dim)}
+.term-bar i{width:9px;height:9px;border-radius:50%;border:1px solid var(--line-2);display:inline-block}
+.term-bar span{margin-left:auto}
+.term-body{padding:14px 16px 16px;min-height:178px;white-space:pre-wrap;word-break:break-word}
+.p-user{color:var(--accent)}.p-path{color:var(--fg-2)}.p-sym{color:var(--muted)}
+.out{color:var(--fg)}.out-dim{color:var(--muted)}
+.cursor{display:inline-block;width:.6em;height:1.15em;vertical-align:-.2em;background:var(--accent);margin-left:2px;animation:blink 1.05s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.meta a{border-bottom:1px solid var(--line-2);transition:color var(--t),border-color var(--t)}
+.meta a:hover{color:var(--accent);border-color:var(--accent)}
+.meta .k{color:var(--dim)}
 
-    ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+.planet-box{position:relative;aspect-ratio:1/1;width:100%;max-width:560px;justify-self:end}
+#planet{width:100%;height:100%;display:block;cursor:crosshair}
+.fig{position:absolute;left:0;right:0;bottom:-6px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.corner{position:absolute;width:12px;height:12px;border-color:var(--line-2);border-style:solid;pointer-events:none}
+.corner.tl{top:0;left:0;border-width:1px 0 0 1px}.corner.tr{top:0;right:0;border-width:1px 1px 0 0}
+.corner.bl{bottom:18px;left:0;border-width:0 0 1px 1px}.corner.br{bottom:18px;right:0;border-width:0 1px 1px 0}
 
-    .layout { display: flex; min-height: 100vh; }
+/* sections */
+section.block{padding:88px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:200px 1fr;gap:32px;margin-bottom:40px;align-items:baseline}
+.sec-idx{font-family:var(--mono);font-size:12px;color:var(--dim)}
+.sec-idx b{color:var(--accent);font-weight:400}
+.sec-title{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.sec-title h2{font-size:28px;font-weight:600;letter-spacing:-.02em;color:#ECEEF0}
+.sec-title .en{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.sec-title .count{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--dim)}
+.sec-body{display:grid;grid-template-columns:200px 1fr;gap:32px}
+.sec-aside{font-family:var(--mono);font-size:12px;color:var(--dim);line-height:1.9}
+.sec-aside .acc{color:var(--accent)}
 
-    /* ── Sidebar ── */
-    .sidebar {
-      width: var(--sidebar-w);
-      min-height: 100vh;
-      background: var(--bg-card);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      overflow-y: auto;
-      flex-shrink: 0;
-      z-index: 100;
-      transition: transform 0.28s ease, background var(--transition), border-color var(--transition);
-    }
+/* about */
+.about p{font-size:19px;line-height:1.65;color:var(--fg);letter-spacing:-.01em;max-width:680px}
+.about p + p{margin-top:14px;font-size:15.5px;color:var(--fg-2)}
+.about .hl{color:#F1F3F5;border-bottom:1px solid var(--accent-dim)}
+.kv{margin-top:32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);max-width:760px}
+.kv div{padding:14px 16px 0 0;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.kv div b{display:block;font-weight:400;color:var(--dim);font-size:11px;margin-bottom:4px;text-transform:uppercase;letter-spacing:.08em}
 
-    .sidebar-header {
-      padding: 1.75rem 1.4rem 1.35rem;
-      border-bottom: 1px solid var(--border-light);
-    }
+/* games */
+.roster{border-top:1px solid var(--line)}
+.row{position:relative;display:grid;grid-template-columns:56px minmax(0,1.25fr) minmax(0,1.2fr) minmax(0,1fr) 92px;
+  gap:20px;align-items:center;padding:22px 12px 22px 0;border-bottom:1px solid var(--line);transition:background var(--t)}
+.row::before{content:"";position:absolute;left:-16px;top:50%;width:2px;height:0;background:var(--accent);transform:translateY(-50%);transition:height var(--t)}
+.row:hover{background:linear-gradient(90deg,rgba(94,234,212,.035),transparent 70%)}
+.row:hover::before{height:60%}
+.r-idx{font-family:var(--mono);font-size:12px;color:var(--dim)}
+.row:hover .r-idx{color:var(--accent)}
+.r-cn{font-size:21px;font-weight:500;letter-spacing:-.01em;color:#EDEFF1}
+.r-en{font-family:var(--mono);font-size:13px;color:var(--fg-2)}
+.r-meta{font-family:var(--mono);font-size:11.5px;color:var(--muted);line-height:1.6}
+.r-meta span{color:var(--dim)}
+.r-tag{justify-self:end;font-family:var(--mono);font-size:11px;color:var(--accent);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.r-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.roster-foot{display:flex;justify-content:space-between;padding-top:14px;font-family:var(--mono);font-size:11.5px;color:var(--dim)}
 
-    .avatar-ring {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 30% 30%, rgba(255,255,255,0.35), transparent 40%),
-        linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 0.9rem;
-      position: relative;
-      box-shadow: var(--glow);
-    }
-    .avatar-ring::before {
-      content: '';
-      position: absolute;
-      inset: -3px;
-      border-radius: 50%;
-      border: 1px dashed rgba(107, 140, 255, 0.55);
-      animation: spin 18s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
+/* library */
+.lib{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.shelf{padding:22px 24px 26px 0;border-right:1px solid var(--line);font-family:var(--mono)}
+.shelf + .shelf{padding-left:24px}
+.shelf:last-child{border-right:0}
+.shelf h3{font-family:var(--sans);font-size:18px;font-weight:500;color:#ECEEF0;display:flex;align-items:baseline;gap:10px;margin-bottom:16px}
+.shelf h3 small{font-family:var(--mono);font-size:11.5px;color:var(--muted);font-weight:400}
+.shelf .cmd{font-size:12px;color:var(--muted)}
+.shelf .cmd b{color:var(--accent);font-weight:400}
+.shelf .val{font-size:30px;color:var(--fg-2);margin:10px 0 6px;letter-spacing:-.02em;line-height:1.2;transition:color var(--t)}
+.shelf:hover .val{color:var(--fg)}
+.shelf .cmt{font-size:11.5px;color:var(--dim)}
+.shelf .cmt .uc{display:inline-block;width:.55em;height:1px;background:var(--muted);vertical-align:-1px;margin-left:3px;animation:blink 1.4s steps(1) infinite}
+.lib-note{margin-top:18px;font-family:var(--mono);font-size:11.5px;color:var(--dim)}
 
-    .blog-title {
-      font-size: 16px;
-      font-weight: 650;
-      letter-spacing: 0.02em;
-      margin-bottom: 0.2rem;
-    }
-    .blog-subtitle {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
-      font-family: var(--font-mono);
-    }
-    .system-status {
-      margin-top: 0.85rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--cyan);
-    }
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 8px var(--cyan);
-      animation: pulse 2.2s ease-in-out infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
-    }
+/* posts — None! */
+.posts-term{font-family:var(--mono);color:var(--fg-2);border:1px solid var(--line);border-radius:12px;background:rgba(14,17,21,.72);overflow:hidden}
+.posts-term .term-body{min-height:0;padding:18px 22px 22px;font-size:13px;white-space:normal}
+#posts-cmd{white-space:pre-wrap}
+#posts-after > div + div{margin-top:4px}
+#none-wrap{position:relative;margin:18px 0 10px;cursor:pointer;user-select:none;-webkit-user-select:none}
+#none{font-family:var(--mono);line-height:1;letter-spacing:0;white-space:pre;color:var(--fg);overflow:hidden;font-size:10px}
+#none .a{color:var(--accent)}
+#none .s{color:var(--dim)}
+#none.glitch{animation:gl 160ms steps(2) 1}
+@keyframes gl{0%{transform:translateX(0);clip-path:inset(0 0 0 0)}33%{transform:translateX(-3px);clip-path:inset(20% 0 40% 0)}66%{transform:translateX(2px);clip-path:inset(55% 0 10% 0)}100%{transform:none;clip-path:inset(0 0 0 0)}}
+.none-hint{position:absolute;right:0;bottom:-4px;font-family:var(--mono);font-size:11px;color:var(--dim);opacity:0;transition:opacity var(--t)}
+#none-wrap:hover .none-hint{opacity:1}
+.err{color:var(--muted)}
+.err b{color:var(--accent);font-weight:400}
 
-    .sidebar-nav { padding: 0.85rem 0; flex: 1; }
-    .nav-section {
-      padding: 0 1.1rem 0.45rem;
-      font-size: 10px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-    }
+/* footer */
+footer{padding:56px 0 48px}
+#wave{font-family:var(--mono);font-size:11px;line-height:1.05;color:var(--muted);white-space:pre;overflow:hidden;margin-bottom:10px}
+#wave .pk{color:var(--accent)}
+.wave-cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px}
+.foot{margin-top:40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--dim)}
+.foot a{color:var(--muted);transition:color var(--t)}.foot a:hover{color:var(--accent)}
 
-    .nav-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 0.62rem 1.35rem;
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: all var(--transition);
-      font-size: 14px;
-      border-left: 2px solid transparent;
-      user-select: none;
-    }
-    .nav-item:hover { color: var(--text-primary); background: var(--accent-dim); }
-    .nav-item:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: -2px;
-    }
-    .nav-item.active {
-      color: var(--accent);
-      border-left-color: var(--accent);
-      background: var(--accent-dim);
-      font-weight: 600;
-    }
-    .nav-icon {
-      width: 18px;
-      text-align: center;
-      font-size: 14px;
-      opacity: 0.85;
-    }
+/* reveal */
+.reveal{opacity:0;transform:translateY(10px);transition:opacity 600ms ease,transform 600ms ease}
+.reveal.in{opacity:1;transform:none}
+.decode{display:inline-block}
 
-    .sidebar-tags {
-      padding: 0.75rem 1rem;
-      border-top: 1px solid var(--border-light);
-    }
-    .sidebar-tags-label {
-      font-size: 10px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-muted);
-      margin-bottom: 0.65rem;
-      padding: 0 0.35rem;
-      font-family: var(--font-mono);
-    }
-    .tag-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 0.35rem; }
-
-    .tag-chip {
-      font-size: 11px;
-      padding: 2px 9px;
-      border-radius: 20px;
-      cursor: pointer;
-      transition: all var(--transition);
-      font-weight: 500;
-    }
-    .tag-chip:hover { transform: translateY(-1px); filter: brightness(0.97); }
-    .tag-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .tag-chip.active { box-shadow: 0 0 0 1px currentColor inset; }
-
-    .tc-physics  { background: rgba(74,108,247,0.1); color: #4a6cf7; border: 1px solid rgba(74,108,247,0.28); }
-    .tc-ai       { background: rgba(155,89,245,0.1); color: #9b59f5; border: 1px solid rgba(155,89,245,0.28); }
-    .tc-math     { background: rgba(39,174,96,0.1);  color: #1fa35a; border: 1px solid rgba(39,174,96,0.28); }
-    .tc-research { background: rgba(6,182,212,0.1);  color: #0891b2; border: 1px solid rgba(6,182,212,0.28); }
-    .tc-life     { background: rgba(234,124,43,0.1); color: #d4721f; border: 1px solid rgba(234,124,43,0.28); }
-    .tc-notes    { background: rgba(229,62,62,0.1);  color: #e53e3e; border: 1px solid rgba(229,62,62,0.28); }
-    .tc-ml       { background: rgba(16,185,129,0.1); color: #0d9f6e; border: 1px solid rgba(16,185,129,0.28); }
-
-    [data-theme="dark"] .tc-physics  { color: #8aa4ff; }
-    [data-theme="dark"] .tc-ai       { color: #c4a0ff; }
-    [data-theme="dark"] .tc-math     { color: #5ddea0; }
-    [data-theme="dark"] .tc-research { color: #4dd0e8; }
-    [data-theme="dark"] .tc-life     { color: #f0a35c; }
-    [data-theme="dark"] .tc-notes    { color: #ff8b8b; }
-    [data-theme="dark"] .tc-ml       { color: #4ade9a; }
-
-    .sidebar-footer {
-      padding: 1rem 1.35rem 1.25rem;
-      border-top: 1px solid var(--border-light);
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-    .social-links { display: flex; gap: 12px; margin-bottom: 0.55rem; flex-wrap: wrap; }
-    .social-link {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 12.5px;
-      transition: color var(--transition);
-      border-bottom: 1px solid transparent;
-    }
-    .social-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
-    .social-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-    /* ── Main ── */
-    .main {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .topbar {
-      height: 54px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      padding: 0 1.5rem;
-      gap: 0.85rem;
-      background: color-mix(in srgb, var(--bg) 82%, transparent);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-
-    .menu-btn {
-      display: none;
-      width: 36px;
-      height: 36px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--bg-card);
-      color: var(--text-primary);
-      cursor: pointer;
-      font-size: 16px;
-      align-items: center;
-      justify-content: center;
-    }
-    .menu-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-    .topbar-path {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--font-mono);
-    }
-    .topbar-path span { color: var(--text-secondary); }
-    .topbar-path .sep { color: var(--text-muted); }
-
-    .topbar-actions {
-      margin-left: auto;
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      position: relative;
-    }
-
-    .icon-btn {
-      width: 36px;
-      height: 36px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--bg-card);
-      color: var(--text-secondary);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
-      transition: all var(--transition);
-    }
-    .icon-btn:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-      box-shadow: var(--glow);
-    }
-    .icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-    .topbar-search {
-      background: var(--bg-card2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 7px 12px;
-      color: var(--text-primary);
-      font-size: 13px;
-      font-family: var(--font-sans);
-      width: 200px;
-      outline: none;
-      transition: border-color var(--transition), box-shadow var(--transition), width var(--transition);
-    }
-    .topbar-search:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-dim);
-      width: 240px;
-    }
-    .topbar-search::placeholder { color: var(--text-muted); }
-
-    .search-results {
-      position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
-      width: min(400px, 88vw);
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      max-height: 400px;
-      overflow-y: auto;
-      z-index: 200;
-      display: none;
-      box-shadow: var(--shadow-pop);
-    }
-    .search-results.open { display: block; }
-    .search-result-item {
-      padding: 0.95rem 1.15rem;
-      cursor: pointer;
-      border-bottom: 1px solid var(--border-light);
-      transition: background var(--transition);
-    }
-    .search-result-item:last-child { border-bottom: none; }
-    .search-result-item:hover,
-    .search-result-item:focus-visible { background: var(--accent-dim); outline: none; }
-    .search-result-title { font-size: 14px; font-weight: 550; margin-bottom: 0.2rem; }
-    .search-result-excerpt { font-size: 12px; color: var(--text-muted); }
-
-    .content {
-      flex: 1;
-      padding: 2.25rem 2.4rem 4.5rem;
-      max-width: 980px;
-    }
-
-    .page { display: none; }
-    .page.active { display: block; animation: fadeIn 0.35s ease; }
-
-    /* ── Reading progress ── */
-    .read-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 2px;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--cyan));
-      z-index: 9999;
-      transition: width 0.08s linear;
-      pointer-events: none;
-      opacity: 0;
-    }
-    .read-progress.visible { opacity: 1; }
-
-    /* ── Hero + Canvas ── */
-    .hero {
-      margin-bottom: 2.5rem;
-      position: relative;
-    }
-
-    .hero-canvas-wrap {
-      position: relative;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 20% 20%, rgba(74,108,247,0.12), transparent 50%),
-        radial-gradient(ellipse at 80% 70%, rgba(155,89,245,0.1), transparent 45%),
-        var(--bg-card);
-      margin-bottom: 1.75rem;
-      min-height: 220px;
-      box-shadow: var(--shadow-card);
-    }
-    [data-theme="dark"] .hero-canvas-wrap {
-      background:
-        radial-gradient(ellipse at 20% 20%, rgba(107,140,255,0.16), transparent 50%),
-        radial-gradient(ellipse at 80% 70%, rgba(176,124,255,0.12), transparent 45%),
-        var(--bg-card);
-    }
-
-    #quantumCanvas {
-      display: block;
-      width: 100%;
-      height: 240px;
-      cursor: crosshair;
-    }
-
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 1.35rem 1.6rem;
-      pointer-events: none;
-      background: linear-gradient(to top, color-mix(in srgb, var(--bg-card) 88%, transparent), transparent 55%);
-    }
-    .hero-eyebrow {
-      font-size: 11px;
-      color: var(--accent);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      font-weight: 600;
-      margin-bottom: 0.45rem;
-      font-family: var(--font-mono);
-    }
-    .hero-title {
-      font-size: clamp(26px, 4vw, 36px);
-      font-weight: 700;
-      line-height: 1.15;
-      margin-bottom: 0.55rem;
-      letter-spacing: -0.02em;
-    }
-    .hero-title .gradient {
-      background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 55%, var(--cyan) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .hero-desc {
-      font-size: 14px;
-      color: var(--text-secondary);
-      max-width: 640px;
-      line-height: 1.7;
-      pointer-events: auto;
-    }
-    .hero-hint {
-      margin-top: 0.75rem;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      pointer-events: auto;
-    }
-    .hero-hint strong { color: var(--cyan); font-weight: 600; }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.85rem;
-      margin: 0 0 2rem;
-    }
-    .stat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 0.95rem 1.15rem;
-      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
-    }
-    .stat-card:hover {
-      border-color: rgba(107, 140, 255, 0.45);
-      transform: translateY(-2px);
-      box-shadow: var(--glow);
-    }
-    .stat-num {
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--accent);
-      font-family: var(--font-mono);
-      line-height: 1.15;
-    }
-    .stat-label {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1.15rem;
-    }
-    .section-title {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-    }
-    .section-title::before {
-      content: '';
-      width: 3px;
-      height: 14px;
-      background: linear-gradient(180deg, var(--accent), var(--accent2));
-      border-radius: 2px;
-    }
-    .section-more {
-      font-size: 12.5px;
-      color: var(--accent);
-      cursor: pointer;
-      transition: opacity var(--transition);
-    }
-    .section-more:hover { opacity: 0.75; }
-    .section-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-    /* ── Article cards ── */
-    .article-grid { display: flex; flex-direction: column; gap: 0.75rem; }
-
-    .article-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.35rem 1.45rem;
-      cursor: pointer;
-      transition: border-color var(--transition), background var(--transition), transform var(--transition), box-shadow var(--transition);
-      position: relative;
-      overflow: hidden;
-    }
-    .article-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 3px;
-      height: 100%;
-      background: transparent;
-      transition: background var(--transition);
-    }
-    .article-card::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(120deg, transparent 40%, rgba(74,108,247,0.05) 50%, transparent 60%);
-      opacity: 0;
-      transition: opacity 0.4s ease;
-      pointer-events: none;
-    }
-    .article-card:hover {
-      border-color: rgba(107, 140, 255, 0.4);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-card);
-    }
-    .article-card:hover::before { background: linear-gradient(180deg, var(--accent), var(--accent2)); }
-    .article-card:hover::after { opacity: 1; }
-    .article-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .article-card.reveal {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-    .article-card.reveal.in {
-      opacity: 1;
-      transform: translateY(0);
-      transition: opacity 0.45s ease, transform 0.45s ease, border-color var(--transition), box-shadow var(--transition);
-    }
-
-    .article-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 0.55rem;
-      flex-wrap: wrap;
-    }
-    .article-date {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-    }
-    .article-tag {
-      font-size: 11px;
-      padding: 1px 8px;
-      border-radius: 20px;
-      font-weight: 500;
-    }
-    .article-title {
-      font-size: 17px;
-      font-weight: 650;
-      color: var(--text-primary);
-      margin-bottom: 0.45rem;
-      line-height: 1.4;
-      transition: color var(--transition);
-    }
-    .article-card:hover .article-title { color: var(--accent); }
-    .article-excerpt {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      line-height: 1.65;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .article-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 0.95rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--border-light);
-    }
-    .read-time { font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); }
-    .read-more-btn {
-      font-size: 12.5px;
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    /* ── Tags page ── */
-    .tags-header,
-    .page-hero {
-      margin-bottom: 1.75rem;
-      padding-bottom: 1.25rem;
-      border-bottom: 1px solid var(--border-light);
-    }
-    .tags-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 2.5rem;
-    }
-    .tag-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.15rem 1.25rem;
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-    .tag-card:hover {
-      border-color: rgba(107, 140, 255, 0.4);
-      transform: translateY(-2px);
-      box-shadow: var(--glow);
-    }
-    .tag-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .tag-card-name { font-size: 15px; font-weight: 650; margin-bottom: 0.25rem; }
-    .tag-card-count { font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); }
-    .tag-filter-result { margin-top: 1rem; }
-    .tag-filter-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 1.25rem;
-      flex-wrap: wrap;
-    }
-    .tag-filter-clear {
-      font-size: 12px;
-      color: var(--text-muted);
-      cursor: pointer;
-      padding: 3px 10px;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      transition: all var(--transition);
-    }
-    .tag-filter-clear:hover { color: var(--red); border-color: var(--red); }
-
-    /* ── Article detail ── */
-    .article-detail { max-width: 720px; }
-    .detail-back {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      color: var(--text-secondary);
-      cursor: pointer;
-      margin-bottom: 1.75rem;
-      transition: color var(--transition), transform var(--transition);
-      padding: 5px 0;
-    }
-    .detail-back:hover { color: var(--accent); transform: translateX(-2px); }
-
-    .detail-header { margin-bottom: 1.75rem; }
-    .detail-tags { display: flex; gap: 8px; margin-bottom: 0.9rem; flex-wrap: wrap; }
-    .detail-title {
-      font-size: clamp(24px, 3.5vw, 32px);
-      font-weight: 700;
-      line-height: 1.3;
-      margin-bottom: 0.9rem;
-      letter-spacing: -0.02em;
-    }
-    .detail-meta {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      font-size: 13px;
-      color: var(--text-muted);
-      flex-wrap: wrap;
-    }
-    .detail-meta-item { display: flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: 12px; }
-    .detail-divider {
-      height: 1px;
-      background: linear-gradient(90deg, var(--accent), var(--border-light), transparent);
-      margin: 1.75rem 0 2rem;
-    }
-
-    .detail-layout { display: flex; gap: 0; }
-
-    /* Markdown */
-    .md-content { line-height: 1.85; font-size: 15px; }
-    .md-content h1 { font-size: 24px; font-weight: 700; margin: 2rem 0 0.9rem; }
-    .md-content h2 {
-      font-size: 19px;
-      font-weight: 650;
-      margin: 1.85rem 0 0.75rem;
-      padding-bottom: 0.45rem;
-      border-bottom: 1px solid var(--border-light);
-      scroll-margin-top: 80px;
-    }
-    .md-content h3 {
-      font-size: 16.5px;
-      font-weight: 650;
-      margin: 1.4rem 0 0.5rem;
-      scroll-margin-top: 80px;
-    }
-    .md-content p { margin: 0.9rem 0; color: var(--text-secondary); }
-    .md-content strong { color: var(--text-primary); font-weight: 650; }
-    .md-content em { color: var(--accent2); }
-    .md-content a {
-      color: var(--accent);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(107, 140, 255, 0.35);
-      transition: border-color var(--transition);
-    }
-    .md-content a:hover { border-bottom-color: var(--accent); }
-    .md-content ul, .md-content ol { padding-left: 1.45rem; margin: 0.8rem 0; }
-    .md-content li { margin: 0.35rem 0; color: var(--text-secondary); }
-    .md-content code {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      background: var(--bg-card2);
-      border: 1px solid var(--border);
-      padding: 2px 6px;
-      border-radius: 5px;
-      color: var(--cyan);
-    }
-    .md-content pre {
-      background: #0d1117;
-      border: 1px solid rgba(110, 130, 190, 0.25);
-      border-radius: var(--radius);
-      padding: 1.15rem 1.35rem;
-      overflow-x: auto;
-      margin: 1.2rem 0;
-      position: relative;
-    }
-    .md-content pre code {
-      background: none;
-      border: none;
-      padding: 0;
-      color: #e6edf3;
-      font-size: 13px;
-      line-height: 1.65;
-    }
-    .md-content pre::before {
-      content: attr(data-lang);
-      position: absolute;
-      top: 8px;
-      right: 12px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: rgba(230, 237, 243, 0.35);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-    .md-content blockquote {
-      border-left: 3px solid var(--accent);
-      padding: 0.75rem 1.2rem;
-      margin: 1.25rem 0;
-      background: var(--accent-dim);
-      border-radius: 0 var(--radius) var(--radius) 0;
-    }
-    .md-content blockquote p { color: var(--text-secondary); margin: 0; }
-    .md-content table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: 13.5px; }
-    .md-content th {
-      background: var(--bg-card2);
-      padding: 0.6rem 0.9rem;
-      text-align: left;
-      font-weight: 600;
-      font-size: 12.5px;
-      border: 1px solid var(--border);
-    }
-    .md-content td {
-      padding: 0.6rem 0.9rem;
-      border: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-    .md-content img { max-width: 100%; border-radius: var(--radius); border: 1px solid var(--border); }
-    .md-content hr { border: none; height: 1px; background: var(--border); margin: 2rem 0; }
-    .md-content .katex-display { margin: 1.25rem 0; overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
-
-    .pdf-link-card {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      margin: 1.25rem 0;
-      padding: 1rem 1.15rem;
-      border: 1px dashed var(--border);
-      border-radius: var(--radius-lg);
-      background: var(--bg-card2);
-      color: var(--text-secondary);
-      text-decoration: none;
-      transition: all var(--transition);
-    }
-    .pdf-link-card:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      box-shadow: var(--glow);
-    }
-    .pdf-link-icon { font-size: 22px; }
-    .pdf-link-title { font-weight: 600; font-size: 14px; color: var(--text-primary); }
-    .pdf-link-card:hover .pdf-link-title { color: var(--accent); }
-    .pdf-link-sub { font-size: 12px; color: var(--text-muted); }
-
-    /* ── About ── */
-    .about-layout { display: flex; gap: 2.75rem; flex-wrap: wrap; }
-    .about-sidebar { width: 200px; flex-shrink: 0; }
-    .about-main { flex: 1; min-width: 280px; }
-
-    .about-avatar {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 30% 30%, rgba(255,255,255,0.3), transparent 40%),
-        linear-gradient(135deg, var(--accent), var(--accent2));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 48px;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 1.15rem;
-      box-shadow: var(--glow);
-    }
-    .about-name { font-size: 20px; font-weight: 700; margin-bottom: 0.25rem; }
-    .about-role { font-size: 13px; color: var(--accent); margin-bottom: 1rem; font-family: var(--font-mono); }
-    .about-info-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      margin-bottom: 7px;
-    }
-    .about-section { margin-bottom: 2.25rem; }
-    .about-section-title {
-      font-size: 13px;
-      font-weight: 650;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 0.9rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-    }
-    .about-section-title::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-    .about-text { font-size: 14px; color: var(--text-secondary); line-height: 1.85; }
-    .about-text + .about-text { margin-top: 0.75rem; }
-
-    .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
-    .skill-item {
-      font-size: 12px;
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-weight: 500;
-      background: var(--bg-card2);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      transition: all var(--transition);
-    }
-    .skill-item:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
-
-    .interest-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-    .interest-card {
-      background: var(--bg-card2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem;
-      transition: all var(--transition);
-    }
-    .interest-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--glow); }
-    .interest-emoji { font-size: 22px; margin-bottom: 0.45rem; }
-    .interest-name { font-size: 13px; font-weight: 650; margin-bottom: 0.2rem; }
-    .interest-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
-
-    .contact-link {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    /* ── TOC ── */
-    .toc {
-      position: sticky;
-      top: 72px;
-      width: 200px;
-      flex-shrink: 0;
-      padding-left: 1.75rem;
-      height: fit-content;
-      display: none;
-    }
-    .toc-title {
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-bottom: 0.7rem;
-      font-family: var(--font-mono);
-    }
-    .toc-item {
-      font-size: 12px;
-      color: var(--text-muted);
-      padding: 4px 0;
-      cursor: pointer;
-      transition: color var(--transition), padding-left var(--transition);
-      line-height: 1.4;
-      border-left: 2px solid transparent;
-      padding-left: 8px;
-      margin-left: -2px;
-    }
-    .toc-item:hover { color: var(--accent); }
-    .toc-item.active {
-      color: var(--accent);
-      border-left-color: var(--accent);
-      font-weight: 600;
-    }
-    .toc-item.h3 { padding-left: 16px; }
-    .toc-item.h3.active { padding-left: 16px; }
-
-    .sidebar-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.4);
-      z-index: 90;
-      backdrop-filter: blur(2px);
-    }
-    .sidebar-backdrop.open { display: block; }
-
-    /* ── Responsive ── */
-    @media (max-width: 960px) {
-      .stats-row { grid-template-columns: repeat(2, 1fr); }
-      .content { padding: 1.5rem 1.4rem 3rem; }
-    }
-    @media (max-width: 780px) {
-      .sidebar {
-        position: fixed;
-        left: 0; top: 0;
-        transform: translateX(-105%);
-        box-shadow: var(--shadow-pop);
-      }
-      .sidebar.open { transform: translateX(0); }
-      .menu-btn { display: inline-flex; }
-      .topbar-search { width: 140px; }
-      .topbar-search:focus { width: 160px; }
-      .toc { display: none !important; }
-      #quantumCanvas { height: 200px; }
-      .hero-title { font-size: 24px; }
-      .interest-grid { grid-template-columns: 1fr; }
-      .hero-hint { display: none; }
-    }
-    @media (max-width: 480px) {
-      .stats-row { grid-template-columns: 1fr 1fr; gap: 0.55rem; }
-      .stat-num { font-size: 22px; }
-      .topbar { padding: 0 0.85rem; }
-      .content { padding: 1.1rem 0.85rem 3rem; }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-      .article-card.reveal { opacity: 1; transform: none; }
-      html { scroll-behavior: auto; }
-    }
-  </style>
+@media (max-width:960px){
+  .hero .wrap{grid-template-columns:1fr}
+  .planet-box{justify-self:center;max-width:440px;order:-1;margin-top:-16px}
+  .sec-head,.sec-body{grid-template-columns:1fr;gap:12px}
+  .sec-aside{display:none}
+  .clock{display:none}
+}
+@media (max-width:720px){
+  .wrap{padding:0 20px}
+  .hero{padding:40px 0 40px}
+  .nav-links a{padding:6px 5px}.nav-links a i{display:none}.nav-links{font-size:12px;gap:0}.brand span{display:none}nav .wrap{gap:12px}
+  section.block{padding:64px 0}
+  .row{grid-template-columns:36px 1fr auto;grid-template-areas:"i cn tag" "i en en" "i meta meta";gap:4px 14px}
+  .r-idx{grid-area:i;align-self:start;padding-top:6px}.r-cn{grid-area:cn}.r-en{grid-area:en}.r-meta{grid-area:meta}.r-tag{grid-area:tag}
+  .lib{grid-template-columns:1fr}
+  .shelf,.shelf + .shelf{padding:20px 0;border-right:0;border-bottom:1px solid var(--line)}
+  .kv{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about p{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cursor,.r-tag::before,.shelf .cmt .uc{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
 </head>
 <body>
+<div id="progress"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
 
-<div class="read-progress" id="readProgress"></div>
-<div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeSidebar()"></div>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><i class="dot"></i><b>asphyxia</b><span>~/log</span></a>
+    <div class="nav-links">
+      <a href="#about"><i>01</i><span class="decode">about</span></a>
+      <a href="#games"><i>02</i><span class="decode">games</span></a>
+      <a href="#library"><i>03</i><span class="decode">library</span></a>
+      <a href="#posts"><i>04</i><span class="decode">posts</span></a>
+    </div>
+    <div class="clock">SH <em id="clock">--:--:--</em> UTC+8</div>
+  </div>
+</nav>
 
-<div class="layout">
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-      <div class="avatar-ring">A</div>
-      <div class="blog-title">Asphyxia's Blog</div>
-      <div class="blog-subtitle">Physics PhD · AI Enthusiast</div>
-      <div class="system-status">
-        <span class="status-dot"></span>
-        <span>ψ · coherent</span>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow"><span>// personal log, est. SJTU</span></div>
+      <h1>Asphyxia<span class="slash">/</span></h1>
+      <div class="term" role="group" aria-label="terminal intro">
+        <div class="term-bar"><i></i><i></i><i></i><span>zsh — 80×24</span></div>
+        <div class="term-body" id="typed" aria-live="polite"></div>
+      </div>
+      <div class="meta">
+        <span><span class="k">loc</span> Beijing / Shanghai</span>
+        <a href="mailto:asphyxia@sjtu.edu.cn"><span class="decode">asphyxia@sjtu.edu.cn</span></a>
+        <a href="https://github.com/yq1513759755-ui" target="_blank" rel="noopener"><span class="decode">github ↗</span></a>
       </div>
     </div>
-
-    <nav class="sidebar-nav">
-      <div class="nav-section">Navigation</div>
-      <div class="nav-item active" onclick="showPage('home'); closeSidebar()" id="nav-home" tabindex="0">
-        <span class="nav-icon">⊡</span> 首页
-      </div>
-      <div class="nav-item" onclick="showPage('articles'); closeSidebar()" id="nav-articles" tabindex="0">
-        <span class="nav-icon">≡</span> 文章列表
-      </div>
-      <div class="nav-item" onclick="showPage('tags'); closeSidebar()" id="nav-tags" tabindex="0">
-        <span class="nav-icon">◈</span> 标签分类
-      </div>
-      <div class="nav-item" onclick="showPage('about'); closeSidebar()" id="nav-about" tabindex="0">
-        <span class="nav-icon">◯</span> 关于我
-      </div>
-    </nav>
-
-    <div class="sidebar-tags">
-      <div class="sidebar-tags-label">Tags</div>
-      <div class="tag-chips" id="sidebarTagChips"></div>
-    </div>
-
-    <div class="sidebar-footer">
-      <div class="social-links">
-        <a class="social-link" href="https://github.com/yq1513759755-ui" target="_blank" rel="noopener">GitHub</a>
-        <a class="social-link" href="https://github.com/yq1513759755-ui/asphyxia-blog" target="_blank" rel="noopener">Source</a>
-        <a class="social-link" href="mailto:yq1513759755@gmail.com">Email</a>
-      </div>
-      <div>© 2026 Asphyxia · Quantum Lab</div>
-    </div>
-  </aside>
-
-  <div class="main">
-    <div class="topbar">
-      <button class="menu-btn" id="menuBtn" onclick="toggleSidebar()" aria-label="打开菜单">☰</button>
-      <div class="topbar-path">
-        <span>asphyxia</span>
-        <span class="sep">/</span>
-        <span id="topbarCrumb">home</span>
-      </div>
-      <div class="topbar-actions">
-        <input
-          class="topbar-search"
-          type="search"
-          placeholder="搜索文章…  ( / )"
-          id="searchInput"
-          oninput="handleSearch(this.value)"
-          onblur="setTimeout(()=>closeSearch(),200)"
-          aria-label="搜索文章"
-        >
-        <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" aria-label="切换主题" title="切换明暗主题">◐</button>
-        <div class="search-results" id="searchResults"></div>
-      </div>
-    </div>
-
-    <div class="content">
-
-      <!-- Home -->
-      <div class="page active" id="page-home">
-        <div class="hero">
-          <div class="hero-canvas-wrap">
-            <canvas id="quantumCanvas" aria-label="量子干涉可视化"></canvas>
-            <div class="hero-overlay">
-              <div class="hero-eyebrow">Quantum Lab Notes · Digital Garden</div>
-              <h1 class="hero-title"><span class="gradient">Asphyxia's</span> Blog</h1>
-              <p class="hero-desc">
-                物理系博士研究生，专注于凝聚态物理与量子计算的交叉研究。
-                同时探索人工智能与物理的深层联系——这里是我的量子实验笔记。
-              </p>
-              <div class="hero-hint">
-                <span>鼠标移动 = 测量探针</span>
-                <span>|ψ|² 干涉场实时演化</span>
-                <span id="coherenceLabel">coherence: <strong>—</strong></span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="stats-row">
-          <div class="stat-card">
-            <div class="stat-num" data-count="0" id="statPosts">0</div>
-            <div class="stat-label">篇文章</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-num" data-count="0" id="statTags">0</div>
-            <div class="stat-label">个标签</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-num" data-count="2026" id="statYear">2026</div>
-            <div class="stat-label">建站年份</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-num">PhD</div>
-            <div class="stat-label">学位阶段</div>
-          </div>
-        </div>
-
-        <div class="section-header">
-          <div class="section-title">最新文章</div>
-          <div class="section-more" onclick="showPage('articles')">全部文章 →</div>
-        </div>
-        <div class="article-grid" id="homeArticleGrid"></div>
-      </div>
-
-      <!-- Articles -->
-      <div class="page" id="page-articles">
-        <div class="page-hero">
-          <div class="hero-eyebrow">All posts</div>
-          <h1 class="hero-title" style="font-size:28px;">文章列表</h1>
-          <p class="hero-desc">共 <span id="articleCount">0</span> 篇文章 · 按时间倒序</p>
-        </div>
-        <div class="article-grid" id="allArticleGrid"></div>
-      </div>
-
-      <!-- Tags -->
-      <div class="page" id="page-tags">
-        <div class="tags-header">
-          <div class="hero-eyebrow">Browse by topic</div>
-          <h1 class="hero-title" style="font-size:28px;">标签分类</h1>
-        </div>
-        <div class="tags-grid" id="tagsGrid"></div>
-        <div class="tag-filter-result" id="tagFilterResult" style="display:none;">
-          <div class="tag-filter-header">
-            <span id="tagFilterLabel" style="font-weight:600;"></span>
-            <span class="tag-filter-clear" onclick="clearTagFilter()">✕ 清除筛选</span>
-          </div>
-          <div class="article-grid" id="tagFilterGrid"></div>
-        </div>
-      </div>
-
-      <!-- Detail -->
-      <div class="page" id="page-detail">
-        <div class="detail-layout">
-          <div class="article-detail" id="articleDetail"></div>
-          <div class="toc" id="tocPanel"></div>
-        </div>
-      </div>
-
-      <!-- About -->
-      <div class="page" id="page-about">
-        <div class="page-hero">
-          <div class="hero-eyebrow">About me</div>
-          <h1 class="hero-title" style="font-size:28px;">关于我</h1>
-        </div>
-        <div class="about-layout">
-          <div class="about-sidebar">
-            <div class="about-avatar">A</div>
-            <div class="about-name">Asphyxia</div>
-            <div class="about-role">Physics PhD Candidate</div>
-            <div class="about-info-item"><span>🎓</span> 上海交通大学</div>
-            <div class="about-info-item"><span>⚛️</span> 凝聚态物理</div>
-            <div class="about-info-item"><span>🤖</span> AI & ML</div>
-            <div class="about-info-item"><span>📍</span> Shanghai, CN</div>
-            <div class="about-info-item"><span>🔗</span> <a class="social-link" href="https://github.com/yq1513759755-ui" target="_blank" rel="noopener">@yq1513759755-ui</a></div>
-          </div>
-          <div class="about-main">
-            <div class="about-section">
-              <div class="about-section-title">介绍</div>
-              <p class="about-text">
-                你好！我是 Asphyxia，物理系在读博士研究生，研究方向聚焦于凝聚态物理与量子信息的交叉领域。
-                日常与哈密顿量、路径积分和量子纠缠打交道，同时对人工智能抱有浓厚的兴趣。
-              </p>
-              <p class="about-text">
-                这个博客是我的数字花园——记录研究笔记、AI 思考、读书心得以及偶尔的碎碎念。
-                我相信写作是思考的延伸，希望这里的文字对你也有一些价值。
-              </p>
-            </div>
-
-            <div class="about-section">
-              <div class="about-section-title">研究方向</div>
-              <div class="skill-list">
-                <span class="skill-item">凝聚态物理</span>
-                <span class="skill-item">量子计算</span>
-                <span class="skill-item">拓扑物态</span>
-                <span class="skill-item">量子纠缠</span>
-                <span class="skill-item">强关联系统</span>
-                <span class="skill-item">数值模拟</span>
-              </div>
-            </div>
-
-            <div class="about-section">
-              <div class="about-section-title">技术栈</div>
-              <div class="skill-list">
-                <span class="skill-item">Python</span>
-                <span class="skill-item">Julia</span>
-                <span class="skill-item">MATLAB</span>
-                <span class="skill-item">C++</span>
-                <span class="skill-item">PyTorch</span>
-                <span class="skill-item">JAX</span>
-                <span class="skill-item">LaTeX</span>
-                <span class="skill-item">Mathematica</span>
-              </div>
-            </div>
-
-            <div class="about-section">
-              <div class="about-section-title">兴趣领域</div>
-              <div class="interest-grid">
-                <div class="interest-card">
-                  <div class="interest-emoji">🤖</div>
-                  <div class="interest-name">人工智能</div>
-                  <div class="interest-desc">关注 LLM、神经网络与物理系统的类比</div>
-                </div>
-                <div class="interest-card">
-                  <div class="interest-emoji">⚛️</div>
-                  <div class="interest-name">量子物理</div>
-                  <div class="interest-desc">探索量子世界的奇异与美妙</div>
-                </div>
-                <div class="interest-card">
-                  <div class="interest-emoji">📐</div>
-                  <div class="interest-name">数学物理</div>
-                  <div class="interest-desc">对称性、群论与微分几何</div>
-                </div>
-                <div class="interest-card">
-                  <div class="interest-emoji">📖</div>
-                  <div class="interest-name">阅读写作</div>
-                  <div class="interest-desc">科技文献、哲学随笔与科幻小说</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="about-section">
-              <div class="about-section-title">联系我</div>
-              <p class="about-text">
-                欢迎通过以下方式联系我：学术合作、技术交流或者仅仅是打个招呼都欢迎。
-              </p>
-              <div class="skill-list" style="margin-top:0.75rem;">
-                <a class="skill-item contact-link" href="mailto:yq1513759755@gmail.com">📧 Email</a>
-                <a class="skill-item contact-link" href="https://github.com/yq1513759755-ui" target="_blank" rel="noopener">🐙 GitHub</a>
-                <a class="skill-item contact-link" href="https://github.com/yq1513759755-ui/asphyxia-blog" target="_blank" rel="noopener">📝 Blog Source</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
+    <div class="planet-box">
+      <canvas id="planet" aria-label="ASCII particle planet animation"></canvas>
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <div class="fig"><span>fig.1 — ascii planet</span><span id="fig-n">n = 0 · θ = 0.00</span></div>
     </div>
   </div>
-</div>
+</header>
+
+<main>
+  <section class="block about" id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-idx"><b>01</b> / about</div>
+        <div class="sec-title"><h2>关于</h2><span class="en">whoami --verbose</span></div>
+      </div>
+      <div class="sec-body reveal">
+        <div class="sec-aside">uid=1000(asphyxia)<br>groups=physics,<br>&nbsp;&nbsp;ai,dev,<br>&nbsp;&nbsp;<span class="acc">players</span></div>
+        <div>
+          <p><span class="hl">Physics PhD student at SJTU.</span> Passionate about AI and software development.</p>
+          <p>白天和物理打交道，晚上写点代码、打打游戏、看电影追剧、翻几页书。这里记录这些——以及迟早会写的文章。</p>
+          <div class="kv">
+            <div><b>role</b>PhD · Physics</div>
+            <div><b>org</b>SJTU</div>
+            <div><b>loc</b>Beijing / Shanghai</div>
+            <div><b>status</b><span style="color:var(--accent)">●</span> online</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="games">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-idx"><b>02</b> / games</div>
+        <div class="sec-title"><h2>游戏</h2><span class="en">ps aux | grep play</span><span class="count">4 processes</span></div>
+      </div>
+      <div class="sec-body reveal">
+        <div class="sec-aside">$ ps aux<br>PID&nbsp;&nbsp;STAT&nbsp;CMD<br>…<br><span class="acc">S+</span> = 在玩</div>
+        <div>
+          <div class="roster">
+            <div class="row"><span class="r-idx">01</span><span class="r-cn">明日方舟</span><span class="r-en decode">Arknights</span><span class="r-meta">Hypergryph<br><span>strategy · tower defense</span></span><span class="r-tag">在玩</span></div>
+            <div class="row"><span class="r-idx">02</span><span class="r-cn">重返未来：1999</span><span class="r-en decode">Reverse: 1999</span><span class="r-meta">Bluepoch<br><span>turn-based · rpg</span></span><span class="r-tag">在玩</span></div>
+            <div class="row"><span class="r-idx">03</span><span class="r-cn">鸣潮</span><span class="r-en decode">Wuthering Waves</span><span class="r-meta">Kuro Games<br><span>open-world · action rpg</span></span><span class="r-tag">在玩</span></div>
+            <div class="row"><span class="r-idx">04</span><span class="r-cn">崩坏：星穹铁道</span><span class="r-en decode">Honkai: Star Rail</span><span class="r-meta">miHoYo / HoYoverse<br><span>turn-based · rpg</span></span><span class="r-tag">在玩</span></div>
+          </div>
+          <div class="roster-foot"><span>4 running · 0 zombie</span><span>// hover a row</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="library">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-idx"><b>03</b> / library</div>
+        <div class="sec-title"><h2>书 · 影 · 剧</h2><span class="en">~/library</span><span class="count">0 entries</span></div>
+      </div>
+      <div class="sec-body reveal">
+        <div class="sec-aside">four languages,<br>one way to say<br><span class="acc">nothing</span>.</div>
+        <div>
+          <div class="lib">
+            <div class="shelf">
+              <h3>书籍 <small>books</small></h3>
+              <div class="cmd"><b>$</b> cat books.json</div>
+              <div class="val">[]</div>
+              <div class="cmt">// 书架空着，待填写<span class="uc"></span></div>
+            </div>
+            <div class="shelf">
+              <h3>电影 <small>films</small></h3>
+              <div class="cmd"><b>$</b> SELECT * FROM films;</div>
+              <div class="val">NULL</div>
+              <div class="cmt">-- 0 rows · 片单整理中<span class="uc"></span></div>
+            </div>
+            <div class="shelf">
+              <h3>电视剧 <small>series</small></h3>
+              <div class="cmd"><b>&gt;</b> series.watchlist</div>
+              <div class="val">undefined</div>
+              <div class="cmt">// 追剧记录，稍后加载<span class="uc"></span></div>
+            </div>
+          </div>
+          <div class="lib-note">// [] · NULL · undefined …… 还差一个 Python 的说法，在下面。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="posts">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-idx"><b>04</b> / posts</div>
+        <div class="sec-title"><h2>文章</h2><span class="en">ls ./posts</span><span class="count">0 posts</span></div>
+      </div>
+      <div class="sec-body">
+        <div class="sec-aside">&gt;&gt;&gt; type(posts)<br>&lt;class 'NoneType'&gt;</div>
+        <div class="posts-term reveal">
+          <div class="term-bar"><i></i><i></i><i></i><span>~/blog — python3</span></div>
+          <div class="term-body">
+            <div id="posts-cmd"></div>
+            <div id="none-wrap" title="click / hover to re-run">
+              <div id="none" aria-label="None!">None!</div>
+              <span class="none-hint">↻ re-run</span>
+            </div>
+            <div id="posts-after" style="visibility:hidden">
+              <div class="err"><b>#</b> 0 results. 文章还关在薛定谔的盒子里——打开之前，它既写了，也没写。</div>
+              <div><span class="p-user">asphyxia@sjtu</span><span class="p-sym">:</span><span class="p-path">~/blog</span><span class="p-sym">$ </span><span class="cursor"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div id="wave" aria-hidden="true"></div>
+    <div class="wave-cap"><span>|ψ(x, t)|² · Majorana zero modes, localized at both ends of the wire</span><span id="wave-t">t = 0.00 ħ/Δ</span></div>
+    <div class="foot">
+      <span>© 2026 Asphyxia · plain HTML, no tracking</span>
+      <span><a href="mailto:asphyxia@sjtu.edu.cn">mail</a> · <a href="https://github.com/yq1513759755-ui" target="_blank" rel="noopener">github</a> · <a href="#top">top ↑</a></span>
+    </div>
+  </div>
+</footer>
 
 <script>
-// ── Theme ─────────────────────────────────────────────────────────────────
-function getPreferredTheme() {
-  const saved = localStorage.getItem('blog-theme');
-  if (saved === 'light' || saved === 'dark') return saved;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-
-function applyTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem('blog-theme', theme);
-  const btn = document.getElementById('themeToggle');
-  if (btn) {
-    btn.textContent = theme === 'dark' ? '☀' : '◐';
-    btn.title = theme === 'dark' ? '切换到浅色' : '切换到深色';
-  }
-  if (window.__quantumHero) window.__quantumHero.setTheme(theme);
-}
-
-function toggleTheme() {
-  const cur = document.documentElement.getAttribute('data-theme') || 'light';
-  applyTheme(cur === 'dark' ? 'light' : 'dark');
-}
-
-// ── Sidebar mobile ────────────────────────────────────────────────────────
-function toggleSidebar() {
-  document.getElementById('sidebar').classList.toggle('open');
-  document.getElementById('sidebarBackdrop').classList.toggle('open');
-}
-function closeSidebar() {
-  document.getElementById('sidebar').classList.remove('open');
-  document.getElementById('sidebarBackdrop').classList.remove('open');
-}
-
-// ── Quantum Hero Canvas ───────────────────────────────────────────────────
-class QuantumHero {
-  constructor(canvas) {
-    this.canvas = canvas;
-    this.ctx = canvas.getContext('2d');
-    this.particles = [];
-    this.mouse = { x: 0, y: 0, active: false };
-    this.t = 0;
-    this.theme = document.documentElement.getAttribute('data-theme') || 'light';
-    this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.raf = null;
-    this.resize();
-    this.initParticles(140);
-    this.bind();
-    if (!this.reduced) this.loop();
-    else this.draw();
-  }
-
-  setTheme(theme) {
-    this.theme = theme;
-    if (this.reduced) this.draw();
-  }
-
-  resize() {
-    const rect = this.canvas.parentElement.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const h = this.canvas.clientHeight || 240;
-    this.w = rect.width;
-    this.h = h;
-    this.canvas.width = Math.floor(this.w * dpr);
-    this.canvas.height = Math.floor(this.h * dpr);
-    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    this._iw = Math.max(1, Math.ceil(this.w / 4));
-    this._ih = Math.max(1, Math.ceil(this.h / 4));
-    if (!this._off) {
-      this._off = document.createElement('canvas');
-      this._offCtx = this._off.getContext('2d');
-    }
-    this._off.width = this._iw;
-    this._off.height = this._ih;
-    if (!this._img || this._img.width !== this._iw || this._img.height !== this._ih) {
-      this._img = this._offCtx.createImageData(this._iw, this._ih);
-    }
-    this.sources = [
-      { x: this.w * 0.28, y: this.h * 0.52, k: 0.085, w: 1.6, a: 1.0 },
-      { x: this.w * 0.62, y: this.h * 0.42, k: 0.085, w: 1.6, a: 1.0 },
-      { x: this.w * 0.48, y: this.h * 0.72, k: 0.055, w: 1.1, a: 0.55 }
-    ];
-  }
-
-  bind() {
-    window.addEventListener('resize', () => {
-      this.resize();
-      if (this.reduced) this.draw();
-    });
-    this.canvas.addEventListener('pointermove', (e) => {
-      const r = this.canvas.getBoundingClientRect();
-      this.mouse.x = e.clientX - r.left;
-      this.mouse.y = e.clientY - r.top;
-      this.mouse.active = true;
-    });
-    this.canvas.addEventListener('pointerleave', () => { this.mouse.active = false; });
-  }
-
-  initParticles(n) {
-    this.particles = [];
-    for (let i = 0; i < n; i++) {
-      this.particles.push({
-        x: Math.random() * (this.w || 800),
-        y: Math.random() * (this.h || 240),
-        vx: 0,
-        vy: 0,
-        life: Math.random(),
-        size: 0.8 + Math.random() * 1.6
-      });
-    }
-  }
-
-  waveDensity(x, y) {
-    let re = 0, im = 0;
-    for (const s of this.sources) {
-      const dx = x - s.x, dy = y - s.y;
-      const r = Math.sqrt(dx * dx + dy * dy) + 1;
-      const phase = r * s.k - this.t * s.w;
-      const amp = s.a / Math.sqrt(r * 0.08 + 1);
-      re += amp * Math.cos(phase);
-      im += amp * Math.sin(phase);
-    }
-    return re * re + im * im;
-  }
-
-  drawBackground() {
-    const ctx = this.ctx;
-    const dark = this.theme === 'dark';
-    ctx.clearRect(0, 0, this.w, this.h);
-
-    const img = this._img;
-    const iw = this._iw, ih = this._ih;
-    const maxD = 2.4;
-    for (let py = 0; py < ih; py++) {
-      for (let px = 0; px < iw; px++) {
-        const x = px * 4, y = py * 4;
-        const d = this.waveDensity(x, y);
-        let m = 1;
-        if (this.mouse.active) {
-          const dx = x - this.mouse.x, dy = y - this.mouse.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          m = 0.35 + 0.65 * Math.exp(-dist * dist / (2 * 70 * 70));
-        }
-        const v = Math.min(d / maxD, 1) * m;
-        const i = (py * iw + px) * 4;
-        if (dark) {
-          img.data[i] = 20 + v * 90;
-          img.data[i + 1] = 30 + v * 120;
-          img.data[i + 2] = 60 + v * 180;
-          img.data[i + 3] = 30 + v * 150;
-        } else {
-          img.data[i] = 40 + v * 40;
-          img.data[i + 1] = 70 + v * 50;
-          img.data[i + 2] = 160 + v * 80;
-          img.data[i + 3] = 20 + v * 90;
-        }
-      }
-    }
-    this._offCtx.putImageData(img, 0, 0);
-    ctx.imageSmoothingEnabled = true;
-    ctx.drawImage(this._off, 0, 0, this.w, this.h);
-  }
-
-  drawSources() {
-    const ctx = this.ctx;
-    for (const s of this.sources) {
-      const pulse = 3 + Math.sin(this.t * s.w) * 1.2;
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, pulse + 3, 0, Math.PI * 2);
-      ctx.fillStyle = this.theme === 'dark'
-        ? 'rgba(107,140,255,0.35)'
-        : 'rgba(74,108,247,0.28)';
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, 2.2, 0, Math.PI * 2);
-      ctx.fillStyle = this.theme === 'dark' ? '#b0c4ff' : '#4a6cf7';
-      ctx.fill();
-    }
-  }
-
-  drawProbe() {
-    if (!this.mouse.active) return;
-    const ctx = this.ctx;
-    const d = this.waveDensity(this.mouse.x, this.mouse.y);
-    const r = 28 + d * 8;
-    const g = ctx.createRadialGradient(this.mouse.x, this.mouse.y, 0, this.mouse.x, this.mouse.y, r);
-    g.addColorStop(0, this.theme === 'dark' ? 'rgba(34,211,238,0.35)' : 'rgba(6,182,212,0.3)');
-    g.addColorStop(1, 'rgba(6,182,212,0)');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(this.mouse.x, this.mouse.y, r, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = this.theme === 'dark' ? 'rgba(34,211,238,0.7)' : 'rgba(6,182,212,0.65)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.arc(this.mouse.x, this.mouse.y, r * 0.55, 0, Math.PI * 2);
-    ctx.stroke();
-  }
-
-  updateParticles(dt) {
-    const dark = this.theme === 'dark';
-    const ctx = this.ctx;
-    for (const p of this.particles) {
-      const d0 = this.waveDensity(p.x, p.y);
-      const eps = 3;
-      const gx = this.waveDensity(p.x + eps, p.y) - d0;
-      const gy = this.waveDensity(p.x, p.y + eps) - d0;
-      p.vx += -gx * 0.08 + (Math.random() - 0.5) * 0.05;
-      p.vy += -gy * 0.08 + (Math.random() - 0.5) * 0.05;
-
-      if (this.mouse.active) {
-        const dx = p.x - this.mouse.x;
-        const dy = p.y - this.mouse.y;
-        const dist = Math.sqrt(dx * dx + dy * dy) + 0.01;
-        if (dist < 90) {
-          const f = (1 - dist / 90) * 0.35;
-          p.vx += (dx / dist) * f;
-          p.vy += (dy / dist) * f;
-        }
-      }
-
-      p.vx *= 0.92;
-      p.vy *= 0.92;
-      p.x += p.vx * dt * 60;
-      p.y += p.vy * dt * 60;
-
-      if (p.x < 0) p.x = this.w;
-      if (p.x > this.w) p.x = 0;
-      if (p.y < 0) p.y = this.h;
-      if (p.y > this.h) p.y = 0;
-
-      const d = this.waveDensity(p.x, p.y);
-      const a = Math.min(0.15 + d * 0.35, 0.9);
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size * (0.7 + d * 0.25), 0, Math.PI * 2);
-      ctx.fillStyle = dark
-        ? `rgba(176,196,255,${a})`
-        : `rgba(74,108,247,${a})`;
-      ctx.fill();
-    }
-  }
-
-  updateCoherence() {
-    const el = document.getElementById('coherenceLabel');
-    if (!el) return;
-    let val;
-    if (!this.mouse.active) {
-      val = 92 + Math.sin(this.t) * 5;
-    } else {
-      const d = this.waveDensity(this.mouse.x, this.mouse.y);
-      val = Math.max(12, Math.min(99, 30 + d * 45));
-    }
-    el.innerHTML = `coherence: <strong>${val.toFixed(1)}%</strong>`;
-  }
-
-  draw() {
-    this.drawBackground();
-    this.updateParticles(0.016);
-    this.drawSources();
-    this.drawProbe();
-    this.updateCoherence();
-  }
-
-  loop() {
-    const step = () => {
-      this.t += 0.022;
-      this.draw();
-      this.raf = requestAnimationFrame(step);
-    };
-    this.raf = requestAnimationFrame(step);
-  }
-}
-
-// ── Data ──────────────────────────────────────────────────────────────────
-const ARTICLES = [
-  {
-    id: 1,
-    title: '路径积分入门：从拉格朗日量到量子传播子',
-    date: '2026-09-05',
-    tags: ['physics', 'math'],
-    readTime: '14 min',
-    excerpt: '从经典作用量出发，推导费曼路径积分形式，并解释为什么「对所有路径求和」能给出正确的量子振幅。',
-    content: `
-## 为什么需要路径积分
-
-薛定谔方程告诉我们波函数如何随时间演化，但费曼提出了另一种等价却更几何的表述：**粒子从 A 到 B 的量子振幅，等于所有可能路径的作用量相位之和**。
-
-## 作用量与相位
-
-经典力学的作用量定义为：
-
-$$S[x(t)] = \\int_{t_i}^{t_f} L(x, \\dot{x}, t)\\, dt$$
-
-其中拉格朗日量 $L = T - V$。费曼的关键洞见是：每条路径贡献相位 $e^{iS/\\hbar}$，总传播子为
-
-$$K(x_f, t_f; x_i, t_i) = \\int \\mathcal{D}[x(t)]\\, e^{\\frac{i}{\\hbar} S[x(t)]}$$
-
-## 经典极限
-
-当 $\\hbar \\to 0$ 时，相位剧烈振荡，只有使 $S$ 取极值的路径（经典轨道）因平稳相位而幸存——这正是最小作用量原理的量子起源。
-
-> 路径积分不只是计算工具：它把「经典轨道」还原为量子涨落海洋中的相长干涉峰。
-
-## 与统计力学的联系
-
-通过 Wick 转动 $t \\to -i\\tau$，闵氏作用量变为欧氏作用量 $S_E$，传播子变成
-
-$$K \\sim \\int \\mathcal{D}[x]\\, e^{-\\frac{1}{\\hbar} S_E[x]}$$
-
-这正是统计力学中的玻尔兹曼权重——量子场论与统计物理在此处合流。
-
-## 小结
-
-路径积分把动力学翻译成「对历史求和」的语言。下一篇我会用它重写配分函数，并讨论瞬子如何连接不同真空。
-
-**参考**
-1. Feynman & Hibbs, *Quantum Mechanics and Path Integrals*
-2. Zinn-Justin, *Path Integrals in Quantum Mechanics*
-    `
-  },
-  {
-    id: 2,
-    title: '量子纠缠与 Bell 不等式：非定域性的实验证明',
-    date: '2026-05-10',
-    tags: ['physics', 'research'],
-    readTime: '12 min',
-    excerpt: '本文回顾了 Bell 不等式的理论基础，以及近年来闭合各类漏洞后的实验结果，讨论量子非定域性对信息论的深远影响。',
-    content: `
-## 引言
-
-量子纠缠是量子力学最令人惊异的特征之一。爱因斯坦称之为「鬼魅般的超距作用」（spooky action at a distance），而贝尔（John Bell）在 1964 年给出了一个优雅的数学框架，使得我们可以用实验来检验量子力学与经典隐变量理论之间的分歧。
-
-## Bell 不等式
-
-考虑两个粒子的自旋关联测量。定义 CHSH 算符组合：
-
-$$|\\langle AB \\rangle + \\langle AB' \\rangle + \\langle A'B \\rangle - \\langle A'B' \\rangle| \\le 2$$
-
-经典局域隐变量理论要求上式成立。然而，量子力学预言最大值可达 **Tsirelson 界**
-
-$$2\\sqrt{2} \\approx 2.828$$
-
-## 实验结果
-
-自 Aspect 等人 1982 年的开创性实验以来，实验技术不断进步：
-
-- **探测器漏洞**：通过高效率探测器关闭
-- **定域性漏洞**：通过空间分离测量站关闭
-- **自由意志漏洞**：通过宇宙级随机数实验探索
-
-2015 年，Hensen 等人在 Nature 发表了首个无漏洞 Bell 实验，明确违反 Bell 不等式，排除了局域隐变量理论。
-
-## 物理意义
-
-> 量子纠缠不传递信息，但它是量子密钥分发（QKD）和量子计算的核心资源。
-
-这一结果深刻地改变了我们对物理实在性的理解：自然界在基本层面上是非定域的。
-
-## 结语
-
-Bell 定理的实验验证是 20 世纪物理学最深刻的成就之一。它告诉我们，量子世界遵循的规则与经典直觉根本不同——这既是挑战，也是机遇。
-
-**参考文献**
-1. Bell, J.S. (1964). *Physics* 1, 195–200
-2. Aspect, A. et al. (1982). *PRL* 49, 1804
-3. Hensen, B. et al. (2015). *Nature* 526, 682–686
-    `
-  },
-  {
-    id: 3,
-    title: 'Transformer 架构的物理学视角：注意力机制与统计力学',
-    date: '2026-04-28',
-    tags: ['ai', 'physics', 'math'],
-    readTime: '15 min',
-    excerpt: '从统计力学的角度重新审视 Transformer 的注意力机制，探讨 Hopfield 网络、能量最小化与现代 LLM 之间的深刻联系。',
-    content: `
-## 背景
-
-2017 年，Vaswani 等人提出了 Transformer 架构，彻底改变了自然语言处理领域。然而，从物理学家的视角来看，这一架构与统计力学有着令人惊讶的深刻联系。
-
-## 注意力机制的能量观点
-
-Self-attention 的计算可以写成：
-
-$$\\mathrm{Attention}(Q, K, V) = \\mathrm{softmax}\\!\\left(\\frac{QK^\\top}{\\sqrt{d_k}}\\right) V$$
-
-Ramsauer 等人（2020）指出，这与**现代 Hopfield 网络**的更新规则等价，其中 softmax 对应热力学中的玻尔兹曼分布，温度参数
-
-$$\\beta = \\frac{1}{\\sqrt{d_k}}$$
-
-## 涌现与相变
-
-大型语言模型展现出的「涌现能力」——在某个临界规模后突然出现的能力——与统计力学中的**相变**有着惊人的类比：
-
-| 模型量 | 物理量 |
-|--------|--------|
-| 参数量 | 系统自由度 |
-| 训练损失 | 自由能 |
-| 涌现阈值 | 临界点 |
-
-## 双重下降现象
-
-经典统计学习理论预测「偏差-方差权衡」，但神经网络呈现出**双重下降**（double descent）：
-
-| 参数量区域 | 泛化行为 |
-|-----------|---------|
-| 欠拟合区 | 偏差主导 |
-| 过拟合峰 | 方差极大 |
-| 过参数区 | 再次泛化 |
-
-这与统计力学中的玻璃相转变有深刻联系。
-
-## 展望
-
-物理与 AI 的交叉领域（Physics-Informed ML、Neural Quantum States）正在蓬勃发展。理解这些深层联系，不仅能帮助我们更好地设计 AI 系统，也可能为解决量子多体问题提供新工具。
-
-> *"The unreasonable effectiveness of mathematics in the natural sciences"* — Eugene Wigner
-
-或许，我们也可以说：神经网络对物理的有效性同样令人惊叹。
-    `
-  },
-  {
-    id: 4,
-    title: '用 Python 实现量子线路模拟器：从零开始',
-    date: '2026-04-15',
-    tags: ['research', 'ai', 'notes'],
-    readTime: '20 min',
-    excerpt: '从第一性原理出发，用 NumPy 和 PyTorch 实现一个简单的量子线路模拟器，并模拟 Grover 搜索算法与量子傅里叶变换。',
-    content: `
-## 前言
-
-量子计算模拟器是理解量子算法的最佳工具。本文将从基本的量子比特表示出发，逐步构建一个功能完整的量子线路模拟器。
-
-## 量子比特表示
-
-一个 n-qubit 状态可用 $2^n$ 维复向量表示：
-
-\`\`\`python
-import numpy as np
-
-class QuantumState:
-    def __init__(self, n_qubits: int):
-        self.n = n_qubits
-        # |0...0> 初态
-        self.state = np.zeros(2**n_qubits, dtype=complex)
-        self.state[0] = 1.0
-
-    def __repr__(self):
-        nonzero = np.nonzero(self.state)[0]
-        terms = []
-        for idx in nonzero:
-            amp = self.state[idx]
-            basis = format(idx, f'0{self.n}b')
-            terms.append(f'{amp:.3f}|{basis}>')
-        return ' + '.join(terms)
-\`\`\`
-
-## 基本量子门
-
-\`\`\`python
-# Hadamard 门
-H = np.array([[1, 1], [1, -1]]) / np.sqrt(2)
-
-# Pauli 门
-X = np.array([[0, 1], [1, 0]])
-Y = np.array([[0, -1j], [1j, 0]])
-Z = np.array([[1, 0], [0, -1]])
-
-# CNOT 门
-CNOT = np.array([[1,0,0,0],
-                  [0,1,0,0],
-                  [0,0,0,1],
-                  [0,0,1,0]])
-\`\`\`
-
-## Grover 搜索算法
-
-Grover 算法能以 $O(\\sqrt{N})$ 的复杂度在无序数据库中搜索目标项。
-
-\`\`\`python
-def grover_oracle(target: int, n: int) -> np.ndarray:
-    """构造 Grover oracle"""
-    oracle = np.eye(2**n)
-    oracle[target, target] = -1  # 标记目标态
-    return oracle
-
-def grover_diffusion(n: int) -> np.ndarray:
-    """Grover 扩散算符"""
-    N = 2**n
-    D = (2/N) * np.ones((N, N)) - np.eye(N)
-    return D
-\`\`\`
-
-## 量子傅里叶变换
-
-QFT 是 Shor 算法的核心组件：
-
-\`\`\`python
-def qft_matrix(n: int) -> np.ndarray:
-    N = 2**n
-    omega = np.exp(2j * np.pi / N)
-    indices = np.arange(N)
-    QFT = omega ** np.outer(indices, indices) / np.sqrt(N)
-    return QFT
-\`\`\`
-
-## 结果验证
-
-运行 3-qubit Grover 搜索（目标：|101⟩ = 5）：
-
-- 初始各态概率：$1/8 = 12.5\\%$
-- 经 2 次迭代后目标态概率：**约 97.5%**
-
-这完美展示了量子干涉的威力。
-
-## 延伸阅读
-
-- Nielsen & Chuang, *Quantum Computation and Quantum Information*
-- Qiskit Textbook（IBM 开源教材）
-- PennyLane 文档（量子机器学习框架）
-    `
-  },
-  {
-    id: 5,
-    title: '神经网络的对称性：从诺特定理到等变网络',
-    date: '2026-03-30',
-    tags: ['ai', 'math'],
-    readTime: '10 min',
-    excerpt: '诺特定理揭示了对称性与守恒律的深刻联系。将这一思想引入深度学习，就产生了几何深度学习与等变神经网络的研究前沿。',
-    content: `
-## 诺特定理回顾
-
-诺特定理（1915）是理论物理最深刻的结果之一：
-
-> **每一个连续对称性对应一个守恒量**
-
-- 时间平移对称性 → 能量守恒
-- 空间平移对称性 → 动量守恒
-- 旋转对称性 → 角动量守恒
-
-## 深度学习中的对称性
-
-将这一思想引入神经网络，产生了两个核心概念：
-
-### 不变性（Invariance）
-
-网络输出不随输入的对称变换而改变：
-
-$$f(g \\cdot x) = f(x),\\quad \\forall g \\in G$$
-
-CNN 对平移具有不变性（通过 max-pooling 实现）。
-
-### 等变性（Equivariance）
-
-网络输出以与输入相同的方式变换：
-
-$$f(g \\cdot x) = g \\cdot f(x),\\quad \\forall g \\in G$$
-
-这对于需要保留空间信息的任务（分割、姿态估计）至关重要。
-
-## 几何深度学习
-
-Bronstein 等人（2021）提出了**几何深度学习**框架，用群论统一了各种神经网络架构：
-
-| 架构 | 对称群 | 空间 |
-|------|--------|------|
-| CNN | 平移群 | 网格 |
-| GNN | 置换群 | 图 |
-| Transformer | 置换群 | 集合 |
-| 球面 CNN | SO(3) | 球面 |
-
-## 应用：分子性质预测
-
-在化学和材料科学中，分子的能量应在旋转、平移、置换下不变。SE(3)-等变网络（如 DimeNet、NequIP）大幅提升了分子动力学模拟的精度。
-
-## 展望
-
-将物理学的对称性思想系统引入 AI，不仅提升了数据效率，也赋予了模型更强的泛化能力。这一方向将是物理与 AI 交叉研究最富前景的领域之一。
-    `
-  },
-  {
-    id: 6,
-    title: '拓扑量子计算简介：任意子与容错量子比特',
-    date: '2026-03-12',
-    tags: ['physics', 'research'],
-    readTime: '14 min',
-    excerpt: '拓扑量子计算利用非阿贝尔任意子的编织操作实现本质容错的量子计算，本文介绍其基本原理与当前实验进展。',
-    content: `
-## 为什么需要拓扑量子计算？
-
-传统量子计算面临的最大挑战是**退相干**（decoherence）——量子比特与环境的相互作用导致量子信息快速丢失。量子纠错码可以解决这个问题，但代价是大量物理量子比特。
-
-拓扑量子计算提供了一个根本不同的解决思路：将量子信息编码在非定域的拓扑自由度中，使其对局域扰动本质免疫。
-
-## 任意子（Anyons）
-
-在二维系统中，粒子可以是费米子和玻色子之外的第三类——**任意子**。其统计性由编织矩阵描述：
-
-$$|\\psi\\rangle \\to e^{i\\theta}|\\psi\\rangle \\quad\\text{（阿贝尔任意子）}$$
-
-$$|\\psi\\rangle \\to U|\\psi\\rangle \\quad\\text{（非阿贝尔任意子，$U$ 为酉矩阵）}$$
-
-**Majorana 零模**（MZM）是非阿贝尔任意子的候选者，可在以下系统中实现：
-- 拓扑超导体边缘态
-- 分数量子霍尔态（$\\nu = 5/2$）
-
-## 编织量子计算
-
-非阿贝尔任意子的时空世界线形成**辫子群**（braid group）表示。通过控制任意子的交换顺序，可以实现量子门操作：
-
-$$\\sigma_1 \\cdot \\sigma_2 \\cdot \\sigma_1 = \\sigma_2 \\cdot \\sigma_1 \\cdot \\sigma_2 \\quad\\text{（杨-巴克斯特方程）}$$
-
-量子信息存储在任意子的融合空间中，对局域误差天然免疫。
-
-## 实验进展
-
-- **2023**：微软宣布在半导体-超导异质结中观测到 Majorana 信号（但仍有争议）
-- **分数量子霍尔系统**：$\\nu = 5/2$ 态的任意子统计仍在研究中
-- **表面码**（Surface Code）：目前最成熟的拓扑量子纠错方案
-
-## 总结
-
-拓扑量子计算代表了量子信息领域的一个宏大愿景：将数学上深刻的拓扑不变量转化为物理上的容错资源。虽然工程挑战依然艰巨，但其理论之美令人着迷。
-    `
-  },
-  {
-    id: 7,
-    title: '变分量子本征求解器 VQE：量子-经典混合优化笔记',
-    date: '2026-02-28',
-    tags: ['ai', 'research', 'ml'],
-    readTime: '11 min',
-    excerpt: 'NISQ 时代最有代表性的混合算法之一：用参数化量子线路准备试探波函数，用经典优化器搜索基态能量。',
-    content: `
-## 动机
-
-在含噪中等规模量子（NISQ）设备上，完整量子相位估计仍不现实。**变分量子本征求解器**（VQE）把问题拆成两半：
-
-1. 量子处理器估计期望能量 $E(\\theta) = \\langle \\psi(\\theta)| H |\\psi(\\theta)\\rangle$
-2. 经典优化器更新参数 $\\theta$ 以最小化 $E$
-
-## 参数化量子线路（Ansatz）
-
-常用 UCCSD 或硬件高效 ansatz：
-
-$$|\\psi(\\theta)\\rangle = U(\\theta)|\\phi_0\\rangle$$
-
-其中 $U(\\theta)$ 由旋转门与纠缠门交错构成，$|\\phi_0\\rangle$ 为 Hartree-Fock 初态。
-
-## 优化景观
-
-VQE 的损失曲面充满**贫瘠高原**（barren plateaus）：随机线路下梯度指数消失。缓解策略包括：
-
-- 采用问题启发的局域 ansatz
-- 层状生长线路而非一次性深线路
-- 结合经典预条件与参数迁移
-
-## 最小示例
-
-\`\`\`python
-import numpy as np
-
-def expectation_energy(params, hamiltonian, prepare_state):
-    psi = prepare_state(params)
-    return np.real(psi.conj() @ hamiltonian @ psi)
-
-# 经典外层优化（示意）
-from scipy.optimize import minimize
-# result = minimize(expectation_energy, x0, args=(H, ansatz))
-\`\`\`
-
-## 我的体会
-
-VQE 真正的价值或许不在于「今天就算出化学精度」，而在于它逼我们认真思考：**量子与经典的计算边界该如何划分**。这与机器学习里的「模型-优化器协同设计」几乎是同一种思维。
-
-## 延伸
-
-- Peruzzo et al. (2014), *Nature Communications* — 原始 VQE 论文
-- Cerezo et al. (2021), *Nature Reviews Physics* — 变分算法综述
-    `
-  },
-  {
-    id: 8,
-    title: '读博日记：那些量子力学教会我的事',
-    date: '2026-02-20',
-    tags: ['life', 'notes'],
-    readTime: '6 min',
-    excerpt: '量子力学不仅是一门物理学理论，更是一种看待世界的方式。写在博士中途，关于不确定性、叠加态与测量的随想。',
-    content: `
-## 叠加与不确定
-
-读博士的第三年，我开始觉得自己和量子比特有点像。
-
-每天早上醒来，无数可能性叠加在一起：今天能推导出那个关键的格林函数吗？论文的思路会不会突然清晰？还是又要在 StackExchange 上问问题到半夜？
-
-直到「测量」发生——睡前看到进展，或者没有——波函数才坍缩成确定的现实。
-
-## 不确定性原理的生活版
-
-海森堡说，位置测量得越准，动量就越不确定。
-
-读博的版本是：当你越确定自己「懂了」，就越容易发现自己不懂得更多。论文越写越长，问题越挖越深，这不是退步，是真正的进入。
-
-## 纠缠的善意
-
-与导师、同门、合作者之间形成了某种「纠缠」——不是物理意义上的，但同样不可约化为个体的简单叠加。
-
-一个好的想法往往来自白板前三个人的随机碰撞，事后谁也说不清那个关键的洞察属于谁。这大概就是学术合作的量子本质。
-
-## 观测改变被观测者
-
-量子测量会干扰系统。写日记、写博客也是测量——它改变了我看待自己研究的方式。
-
-把模糊的想法写出来，往往会发现它要么比想象的更清晰，要么彻底垮掉。两种结果都有价值。
-
----
-
-读博是一段奇怪的旅程，在已知与未知的边界上行走。但这大概是最接近「做物理」的状态了。
-
-保持好奇，保持谦逊，继续往前。
-    `
-  },
-  {
-    id: 9,
-    title: '高级统计物理笔记导览：配分函数与场论语言',
-    date: '2026-01-18',
-    tags: ['physics', 'notes', 'math'],
-    readTime: '8 min',
-    excerpt: '整理高级统计物理课程笔记的主线：从正则系综到有效作用量，附上完整笔记 PDF 下载。',
-    content: `
-## 笔记主线
-
-这学期的高级统计物理课程，我以「配分函数如何升格为场论生成泛函」为线索重写了一版笔记。
-
-核心链条是：
-
-1. 正则配分函数 $Z = \\mathrm{Tr}\\, e^{-\\beta H}$
-2. 路径积分表示 $Z = \\int \\mathcal{D}\\phi\\, e^{-S_E[\\phi]}$
-3. 关联函数由泛函导数给出
-4. 对称性破缺与序参量场
-
-## 为什么值得重写
-
-教材往往把统计力学与量子场论拆成两门课。但当你用同一套 $Z$ 与有效作用量 $\\Gamma[\\phi]$ 的语言重述两者时，临界指数、重整化群与 Goldstone 模式会以同一种几何直觉出现。
-
-## 课程笔记 PDF
-
-## 下一步
-
-计划把笔记中「瞬子与亚稳态衰变」一章扩写成博客长文，和路径积分那篇串成系列。
-
-如果你也在学统计物理，欢迎交流。
-    `
-  }
-];
-
-const TAG_CONFIG = {
-  physics:  { label: '物理', class: 'tc-physics', color: '#4a6cf7' },
-  ai:       { label: 'AI', class: 'tc-ai', color: '#9b59f5' },
-  math:     { label: '数学', class: 'tc-math', color: '#1fa35a' },
-  research: { label: '研究', class: 'tc-research', color: '#0891b2' },
-  life:     { label: '生活', class: 'tc-life', color: '#d4721f' },
-  notes:    { label: '随笔', class: 'tc-notes', color: '#e53e3e' },
-  ml:       { label: '量子ML', class: 'tc-ml', color: '#0d9f6e' }
-};
-
-// ── State ─────────────────────────────────────────────────────────────────
-let currentPage = 'home';
-let activeTagFilter = null;
-let detailArticleId = null;
-let tocObserver = null;
-
-// ── Init ──────────────────────────────────────────────────────────────────
-function init() {
-  applyTheme(getPreferredTheme());
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-    if (!localStorage.getItem('blog-theme')) {
-      applyTheme(e.matches ? 'dark' : 'light');
-    }
-  });
-
-  document.getElementById('statPosts').textContent = ARTICLES.length;
-  document.getElementById('statTags').textContent = Object.keys(TAG_CONFIG).length;
-  document.getElementById('articleCount').textContent = ARTICLES.length;
-
-  renderArticleGrid('homeArticleGrid', ARTICLES.slice(0, 4));
-  renderArticleGrid('allArticleGrid', ARTICLES);
-  renderTagsGrid();
-  renderSidebarTags();
-  animateCounts();
-
-  const canvas = document.getElementById('quantumCanvas');
-  if (canvas) {
-    window.__quantumHero = new QuantumHero(canvas);
-    window.__quantumHero.setTheme(getPreferredTheme());
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
-      e.preventDefault();
-      document.getElementById('searchInput').focus();
-    }
-    if (e.key === 'Escape') {
-      closeSearch();
-      closeSidebar();
-    }
-    if (e.key === 'ArrowLeft' && currentPage === 'detail') {
-      showPage('articles');
-    }
-  });
-
-  window.addEventListener('scroll', onScrollProgress, { passive: true });
-}
-
-// ── Count-up ──────────────────────────────────────────────────────────────
-function animateCounts() {
-  const els = document.querySelectorAll('[data-count]');
-  els.forEach(el => {
-    const target = parseInt(el.getAttribute('data-count'), 10);
-    if (Number.isNaN(target)) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) { el.textContent = target; return; }
-    const dur = 900;
-    const start = performance.now();
-    const from = 0;
-    const tick = (now) => {
-      const p = Math.min(1, (now - start) / dur);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(from + (target - from) * eased);
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  });
-}
-
-// ── Render helpers ────────────────────────────────────────────────────────
-function tagBadge(tagKey) {
-  const t = TAG_CONFIG[tagKey];
-  if (!t) return '';
-  return `<span class="article-tag ${t.class}">${t.label}</span>`;
-}
-
-function renderArticleGrid(containerId, articles) {
-  const container = document.getElementById(containerId);
-  if (!container) return;
-  if (!articles.length) {
-    container.innerHTML = `<div style="color:var(--text-muted);padding:1.5rem;">暂无文章</div>`;
-    return;
-  }
-  container.innerHTML = articles.map((a, i) => `
-    <div class="article-card reveal" style="transition-delay:${Math.min(i, 6) * 0.04}s" onclick="showDetail(${a.id})" tabindex="0" role="button" onkeydown="if(event.key==='Enter')showDetail(${a.id})">
-      <div class="article-meta">
-        <span class="article-date">${a.date}</span>
-        ${a.tags.map(tagBadge).join('')}
-      </div>
-      <div class="article-title">${a.title}</div>
-      <div class="article-excerpt">${a.excerpt}</div>
-      <div class="article-footer">
-        <span class="read-time">⏱ ${a.readTime} 阅读</span>
-        <span class="read-more-btn">阅读全文 →</span>
-      </div>
-    </div>
-  `).join('');
-  observeReveal(container);
-}
-
-function observeReveal(root) {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const cards = root.querySelectorAll('.reveal');
-  if (reduced) {
-    cards.forEach(c => c.classList.add('in'));
-    return;
-  }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
-  cards.forEach(c => io.observe(c));
-}
-
-function renderTagsGrid() {
-  const tagCounts = {};
-  ARTICLES.forEach(a => a.tags.forEach(t => {
-    tagCounts[t] = (tagCounts[t] || 0) + 1;
-  }));
-
-  const container = document.getElementById('tagsGrid');
-  container.innerHTML = Object.entries(TAG_CONFIG).map(([key, t]) => `
-    <div class="tag-card" onclick="filterByTag('${key}')" tabindex="0" role="button" onkeydown="if(event.key==='Enter')filterByTag('${key}')">
-      <div class="tag-card-name" style="color:${t.color}">${t.label}</div>
-      <div class="tag-card-count">${tagCounts[key] || 0} 篇文章</div>
-    </div>
-  `).join('');
-}
-
-function renderSidebarTags() {
-  const container = document.getElementById('sidebarTagChips');
-  container.innerHTML = Object.entries(TAG_CONFIG).map(([key, t]) => `
-    <span class="tag-chip ${t.class}" onclick="filterByTag('${key}'); showPage('tags'); closeSidebar()" tabindex="0" onkeydown="if(event.key==='Enter'){filterByTag('${key}');showPage('tags');closeSidebar()}">${t.label}</span>
-  `).join('');
-}
-
-// ── Navigation ────────────────────────────────────────────────────────────
-function showPage(pageId) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-
-  const page = document.getElementById('page-' + pageId);
-  if (page) page.classList.add('active');
-
-  const nav = document.getElementById('nav-' + pageId);
-  if (nav) nav.classList.add('active');
-  else if (pageId === 'detail') {
-    document.getElementById('nav-articles')?.classList.add('active');
-  }
-
-  const crumbs = { home: 'home', articles: 'articles', tags: 'tags', about: 'about', detail: 'article' };
-  document.getElementById('topbarCrumb').textContent = crumbs[pageId] || pageId;
-
-  currentPage = pageId;
-  window.scrollTo(0, 0);
-  setReadProgressVisible(pageId === 'detail');
-  if (pageId !== 'detail') detailArticleId = null;
-}
-
-function setReadProgressVisible(on) {
-  const bar = document.getElementById('readProgress');
-  if (on) bar.classList.add('visible');
-  else {
-    bar.classList.remove('visible');
-    bar.style.width = '0%';
-  }
-}
-
-function onScrollProgress() {
-  if (currentPage !== 'detail') return;
-  const bar = document.getElementById('readProgress');
-  const el = document.getElementById('articleDetail');
-  if (!el) return;
-  const rect = el.getBoundingClientRect();
-  const total = el.scrollHeight - window.innerHeight * 0.4;
-  const scrolled = Math.min(Math.max(-rect.top + 80, 0), Math.max(total, 1));
-  const pct = (scrolled / Math.max(total, 1)) * 100;
-  bar.style.width = Math.min(100, Math.max(0, pct)) + '%';
-}
-
-// ── Article detail ────────────────────────────────────────────────────────
-function showDetail(articleId) {
-  const article = ARTICLES.find(a => a.id === articleId);
-  if (!article) return;
-  detailArticleId = articleId;
-
-  const detail = document.getElementById('articleDetail');
-  const html = marked.parse(article.content);
-
-  detail.innerHTML = `
-    <div class="detail-back" onclick="showPage('articles')">
-      ← 返回列表
-    </div>
-    <div class="detail-header">
-      <div class="detail-tags">${article.tags.map(tagBadge).join('')}</div>
-      <h1 class="detail-title">${article.title}</h1>
-      <div class="detail-meta">
-        <div class="detail-meta-item">📅 ${article.date}</div>
-        <div class="detail-meta-item">⏱ ${article.readTime} 阅读</div>
-      </div>
-    </div>
-    <div class="detail-divider"></div>
-    <div class="md-content" id="mdContent">${html}</div>
-  `;
-
-  enhanceMarkdown(detail);
-  buildTOC(article.content);
-  showPage('detail');
-  onScrollProgress();
-}
-
-function enhanceMarkdown(root) {
-  root.querySelectorAll('pre code').forEach((block) => {
-    const pre = block.parentElement;
-    const lang = (block.className.match(/language-(\w+)/) || [])[1] || 'code';
-    pre.setAttribute('data-lang', lang);
-    if (window.hljs) {
-      try { window.hljs.highlightElement(block); } catch (_) {}
-    }
-  });
-
-  const renderMath = () => {
-    if (!window.renderMathInElement) return;
-    try {
-      window.renderMathInElement(root, {
-        delimiters: [
-          { left: '$$', right: '$$', display: true },
-          { left: '$', right: '$', display: false }
-        ],
-        throwOnError: false
-      });
-    } catch (_) {}
+(() => {
+  "use strict";
+  const RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ACCENT = "#5EEAD4";
+  const MONO = '"JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace';
+  const GLYPHS = "!<>-_\\/[]{}=+*^?#%@$&01";
+  const rnd = (a) => a[(Math.random() * a.length) | 0];
+  const fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready.catch(() => {}) : Promise.resolve();
+
+  /* clock + progress */
+  const clk = document.getElementById("clock");
+  const tick = () => {
+    const d = new Date(Date.now() + (480 + new Date().getTimezoneOffset()) * 60000);
+    clk.textContent = [d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2, "0")).join(":");
   };
-  if (window.renderMathInElement) renderMath();
-  else window.addEventListener('load', renderMath, { once: true });
-}
+  tick(); setInterval(tick, 1000);
+  const prog = document.getElementById("progress");
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + "%";
+  };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-function buildTOC(content) {
-  const panel = document.getElementById('tocPanel');
-  const headings = [...content.matchAll(/^(#{2,3})\s+(.+)$/gm)];
-
-  if (headings.length < 2) {
-    panel.style.display = 'none';
-    panel.innerHTML = '';
-    return;
-  }
-
-  panel.style.display = 'block';
-  const slug = (s) => s.replace(/\s+/g, '-').replace(/[^\w\u4e00-\u9fff-]/g, '');
-  panel.innerHTML = `<div class="toc-title">目录</div>` +
-    headings.map((m, i) => {
-      const id = 'h-' + i + '-' + slug(m[2]);
-      return `<div class="toc-item ${m[1] === '###' ? 'h3' : ''}" data-target="${id}" onclick="scrollToHeading('${id}')">${m[2]}</div>`;
-    }).join('');
-
-  requestAnimationFrame(() => {
-    const md = document.getElementById('mdContent');
-    if (!md) return;
-    const hs = md.querySelectorAll('h2, h3');
-    hs.forEach((h, i) => {
-      const text = headings[i] ? headings[i][2] : '';
-      h.id = 'h-' + i + '-' + slug(text);
-    });
-    setupTocSpy(hs);
-  });
-}
-
-function scrollToHeading(id) {
-  const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-function setupTocSpy(headings) {
-  if (tocObserver) tocObserver.disconnect();
-  const items = document.querySelectorAll('.toc-item');
-  if (!headings.length || !items.length) return;
-
-  tocObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        items.forEach(i => i.classList.remove('active'));
-        const id = entry.target.id;
-        const active = document.querySelector(`.toc-item[data-target="${id}"]`);
-        if (active) active.classList.add('active');
+  /* decode hover */
+  function decode(el) {
+    if (RM) return;
+    const final = el.dataset.text || (el.dataset.text = el.textContent);
+    cancelAnimationFrame(el._raf);
+    const start = performance.now(), dur = Math.min(520, 200 + final.length * 16);
+    const step = (now) => {
+      const p = Math.min(1, (now - start) / dur);
+      let out = "";
+      for (let i = 0; i < final.length; i++) {
+        const c = final[i];
+        out += (c === " " || i < p * final.length) ? c : rnd(GLYPHS);
       }
-    });
-  }, { rootMargin: '-80px 0px -70% 0px', threshold: 0 });
+      el.textContent = out;
+      if (p < 1) el._raf = requestAnimationFrame(step); else el.textContent = final;
+    };
+    el._raf = requestAnimationFrame(step);
+  }
+  document.querySelectorAll(".decode").forEach(el => {
+    const host = el.closest("a, .row") || el;
+    host.addEventListener("mouseenter", () => decode(el));
+  });
 
-  headings.forEach(h => tocObserver.observe(h));
-}
-
-// ── Tags filter ───────────────────────────────────────────────────────────
-function filterByTag(tagKey) {
-  activeTagFilter = tagKey;
-  const t = TAG_CONFIG[tagKey];
-  const filtered = ARTICLES.filter(a => a.tags.includes(tagKey));
-
-  document.getElementById('tagFilterResult').style.display = 'block';
-  document.getElementById('tagFilterLabel').innerHTML =
-    `<span class="tag-chip ${t.class}" style="font-size:13px;padding:3px 10px;">${t.label}</span>&nbsp;&nbsp;${filtered.length} 篇文章`;
-
-  renderArticleGrid('tagFilterGrid', filtered);
-  document.querySelectorAll('.tag-chip').forEach(c => c.classList.remove('active'));
-}
-
-function clearTagFilter() {
-  activeTagFilter = null;
-  document.getElementById('tagFilterResult').style.display = 'none';
-}
-
-// ── Search ────────────────────────────────────────────────────────────────
-function handleSearch(query) {
-  const panel = document.getElementById('searchResults');
-  query = query.trim();
-
-  if (!query) {
-    panel.classList.remove('open');
-    return;
+  /* reveal on scroll */
+  const reveals = document.querySelectorAll(".reveal");
+  if (RM || !("IntersectionObserver" in window)) reveals.forEach(e => e.classList.add("in"));
+  else {
+    const io = new IntersectionObserver((es) => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach(e => io.observe(e));
   }
 
-  const q = query.toLowerCase();
-  const results = ARTICLES.filter(a =>
-    a.title.toLowerCase().includes(q) ||
-    a.excerpt.toLowerCase().includes(q) ||
-    a.tags.some(t => (TAG_CONFIG[t]?.label || '').toLowerCase().includes(q) || t.includes(q))
-  );
-
-  if (!results.length) {
-    panel.innerHTML = `<div class="search-result-item"><div class="search-result-title" style="color:var(--text-muted);">没有找到相关文章</div></div>`;
-  } else {
-    panel.innerHTML = results.map(a => `
-      <div class="search-result-item" onclick="showDetail(${a.id}); document.getElementById('searchInput').value=''; closeSearch()">
-        <div class="search-result-title">${a.title}</div>
-        <div class="search-result-excerpt">${a.excerpt.slice(0, 60)}...</div>
-      </div>
-    `).join('');
+  /* typewriter */
+  const PROMPT = '<span class="p-user">asphyxia@sjtu</span><span class="p-sym">:</span><span class="p-path">~</span><span class="p-sym">$ </span>';
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const script = [
+    { cmd: "whoami" },
+    { out: '<span class="out">Asphyxia</span> <span class="out-dim">— Physics PhD student @ SJTU</span>' },
+    { cmd: "cat interests.txt" },
+    { out: '<span class="out">physics · AI · dev · games · films · books</span>' },
+    { cmd: "ls ~/blog/posts" },
+    { out: '<span class="out-dim">(scroll down — it\'s a whole thing)</span>' },
+  ];
+  const typed = document.getElementById("typed");
+  function renderTyped(lines, partial) {
+    typed.innerHTML = lines.join("\n") + (lines.length ? "\n" : "") + PROMPT + esc(partial || "") + '<span class="cursor"></span>';
   }
+  (function runTyping() {
+    const lines = [];
+    if (RM) {
+      script.forEach(s => lines.push(s.cmd !== undefined ? PROMPT + esc(s.cmd) : s.out));
+      renderTyped(lines, ""); return;
+    }
+    let si = 0, ci = 0;
+    const total = script.reduce((n, s) => n + (s.cmd ? s.cmd.length : 0), 0);
+    const per = 1000 / (total + 6);
+    function step() {
+      const s = script[si];
+      if (!s) { renderTyped(lines, ""); return; }
+      if (s.cmd !== undefined) {
+        ci++;
+        if (ci > s.cmd.length) { lines.push(PROMPT + esc(s.cmd)); si++; ci = 0; renderTyped(lines, ""); setTimeout(step, per); return; }
+        renderTyped(lines, s.cmd.slice(0, ci)); setTimeout(step, per);
+      } else { lines.push(s.out); si++; renderTyped(lines, ""); setTimeout(step, per * 1.5); }
+    }
+    renderTyped(lines, ""); setTimeout(step, 250);
+  })();
 
-  panel.classList.add('open');
-}
+  /* ---------- ASCII planet ---------- */
+  const pc = document.getElementById("planet"), px = pc.getContext("2d");
+  const figN = document.getElementById("fig-n");
+  const RAMP = ".:-=+*#%@";
+  let PW = 0, PH = 0, DPR = 1, pts = [], ring = [];
+  const mouse = { x: -9999, y: -9999, on: false };
+  function buildPlanet() {
+    pts = []; ring = [];
+    const N = PW < 400 ? 900 : 1400;
+    const g = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < N; i++) {
+      const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = g * i;
+      pts.push({ x: Math.cos(th) * r, y, z: Math.sin(th) * r, ox: 0, oy: 0, sp: 0 });
+    }
+    const M = PW < 400 ? 260 : 420;
+    for (let i = 0; i < M; i++) {
+      const a = Math.random() * Math.PI * 2, rr = 1.45 + Math.pow(Math.random(), 1.4) * 0.6;
+      ring.push({ x: Math.cos(a) * rr, y: (Math.random() - .5) * 0.03, z: Math.sin(a) * rr, ox: 0, oy: 0, sp: 0, ring: 1 });
+    }
+    figN.textContent = "n = " + (N + M) + " · θ = 0.00";
+  }
+  function sizePlanet() {
+    const r = pc.getBoundingClientRect();
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    PW = r.width; PH = r.height;
+    pc.width = Math.round(PW * DPR); pc.height = Math.round(PH * DPR);
+    px.setTransform(DPR, 0, 0, DPR, 0, 0);
+    buildPlanet();
+  }
+  pc.addEventListener("pointermove", e => { const r = pc.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.on = true; });
+  pc.addEventListener("pointerleave", () => { mouse.on = false; mouse.x = mouse.y = -9999; });
+  const L = (() => { const v = [-0.55, -0.45, 0.7], m = Math.hypot(...v); return v.map(c => c / m); })();
+  let rot = 0, planetVisible = true, lastT = 0;
+  function drawPlanet(t) {
+    const dt = lastT ? Math.min(50, t - lastT) : 16; lastT = t;
+    if (!RM) rot += dt * 0.00018;
+    px.clearRect(0, 0, PW, PH);
+    const cx = PW / 2, cy = (PH - 18) / 2, R = Math.min(PW, PH - 18) * 0.31;
+    const fs = Math.max(9, Math.round(R / 15));
+    px.font = fs + "px " + MONO; px.textAlign = "center"; px.textBaseline = "middle";
+    const cr = Math.cos(rot), sr = Math.sin(rot), tilt = 0.38, ct = Math.cos(tilt), st = Math.sin(tilt);
+    const rt = 0.42, crt = Math.cos(rt), srt = Math.sin(rt);
+    if (!RM && Math.random() < 0.06) { const p = rnd(pts); p.sp = 1; }
+    const draw = (arr, isRing) => {
+      for (const p of arr) {
+        let x, y, z;
+        if (isRing) {
+          const a = rot * 0.6; const xr = p.x * Math.cos(a) - p.z * Math.sin(a), zr = p.x * Math.sin(a) + p.z * Math.cos(a);
+          x = xr; y = p.y * crt - zr * srt; z = p.y * srt + zr * crt;
+          const x2 = x * Math.cos(-0.25) - y * Math.sin(-0.25); y = x * Math.sin(-0.25) + y * Math.cos(-0.25); x = x2;
+        } else {
+          const x1 = p.x * cr + p.z * sr, z1 = -p.x * sr + p.z * cr;
+          x = x1; y = p.y * ct - z1 * st; z = p.y * st + z1 * ct;
+        }
+        const persp = 1 + z * 0.12;
+        let sx = cx + x * R * persp, sy = cy + y * R * persp;
+        if (isRing && z < 0 && Math.hypot(x, y) < 1) continue;
+        // mouse deflection
+        let tx = 0, ty = 0;
+        if (mouse.on && !RM) {
+          const dx = sx - mouse.x, dy = sy - mouse.y, d = Math.hypot(dx, dy), rad = R * 0.55;
+          if (d < rad && d > 0.01) { const f = (1 - d / rad) ** 2 * R * 0.22; tx = dx / d * f; ty = dy / d * f; }
+        }
+        p.ox += (tx - p.ox) * 0.12; p.oy += (ty - p.oy) * 0.12;
+        sx += p.ox; sy += p.oy;
+        let b, ch;
+        if (isRing) {
+          b = 0.18 + 0.32 * (z + 2) / 4; ch = z > 0 ? "-" : ".";
+        } else {
+          const lam = Math.atan2(p.z, p.x), phi = Math.asin(p.y);
+          const tex = 0.72 + 0.28 * Math.sin(phi * 7 + Math.sin(lam * 3) * 1.6) * Math.cos(lam * 2 + phi * 3);
+          const lit = Math.max(0, x * L[0] + y * L[1] + z * L[2]);
+          if (z < 0) { b = 0.05 + lit * 0.05; ch = "."; }
+          else { b = Math.min(1, (0.12 + lit * 0.95) * tex); ch = RAMP[Math.min(RAMP.length - 1, (b * RAMP.length) | 0)]; }
+        }
+        if (p.sp > 0 && z >= 0) {
+          px.fillStyle = "rgba(94,234,212," + (0.35 + p.sp * 0.65).toFixed(3) + ")"; px.fillText(p.sp > 0.5 ? "*" : "+", sx, sy);
+        } else {
+          px.fillStyle = "rgba(226,229,233," + (isRing ? b * 0.7 : 0.08 + b * 0.82).toFixed(3) + ")"; px.fillText(ch, sx, sy);
+        }
+        if (p.sp > 0) p.sp = Math.max(0, p.sp - dt / 700);
+      }
+    };
+    draw(ring, true);
+    draw(pts, false);
+    if ((t | 0) % 6 === 0) figN.textContent = "n = " + (pts.length + ring.length) + " · θ = " + ((rot % (Math.PI * 2))).toFixed(2);
+  }
+  function planetLoop(t) { if (planetVisible && !document.hidden) drawPlanet(t); requestAnimationFrame(planetLoop); }
+  sizePlanet();
+  fontsReady.then(() => { if (RM) drawPlanet(0); });
+  if (RM) drawPlanet(0); else requestAnimationFrame(planetLoop);
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => { planetVisible = es[0].isIntersecting; }).observe(pc);
 
-function closeSearch() {
-  document.getElementById('searchResults').classList.remove('open');
-}
+  /* ---------- background drift ---------- */
+  const bg = document.getElementById("bg"), bx = bg.getContext("2d");
+  let BW = 0, BH = 0, stars = [];
+  function sizeBg() {
+    const d = Math.min(2, window.devicePixelRatio || 1);
+    BW = innerWidth; BH = innerHeight; bg.width = BW * d; bg.height = BH * d; bx.setTransform(d, 0, 0, d, 0, 0);
+    const n = Math.round(Math.min(46, BW * BH / 32000));
+    stars = Array.from({ length: n }, () => ({ x: Math.random() * BW, y: Math.random() * BH, vx: (Math.random() - .5) * 0.06, vy: (Math.random() - .5) * 0.06 }));
+  }
+  function drawBg() {
+    bx.clearRect(0, 0, BW, BH);
+    for (const s of stars) {
+      if (!RM) { s.x += s.vx; s.y += s.vy; if (s.x < -20) s.x = BW + 20; if (s.x > BW + 20) s.x = -20; if (s.y < -20) s.y = BH + 20; if (s.y > BH + 20) s.y = -20; }
+    }
+    bx.lineWidth = 1;
+    for (let i = 0; i < stars.length; i++) for (let j = i + 1; j < stars.length; j++) {
+      const a = stars[i], b = stars[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 150) { bx.strokeStyle = "rgba(255,255,255," + (0.055 * (1 - d / 150)).toFixed(3) + ")"; bx.beginPath(); bx.moveTo(a.x, a.y); bx.lineTo(b.x, b.y); bx.stroke(); }
+    }
+    bx.fillStyle = "rgba(255,255,255,.22)";
+    for (const s of stars) bx.fillRect(s.x - 0.75, s.y - 0.75, 1.5, 1.5);
+  }
+  function bgLoop() { if (!document.hidden) drawBg(); requestAnimationFrame(bgLoop); }
+  sizeBg(); if (RM) drawBg(); else requestAnimationFrame(bgLoop);
 
-// ── Boot ──────────────────────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', init);
+  /* ---------- None! ---------- */
+  const noneEl = document.getElementById("none"), noneWrap = document.getElementById("none-wrap");
+  const postsCmd = document.getElementById("posts-cmd"), postsAfter = document.getElementById("posts-after");
+  let grid = null, cols = 0, rows = 0, noneRaf = 0, noneDone = false;
+  function buildNone() {
+    const w = noneWrap.clientWidth || 600;
+    cols = w < 640 ? 58 : 76;
+    rows = Math.round(cols * 0.2);
+    const cw = 6, chh = 10, c = document.createElement("canvas");
+    c.width = cols * cw; c.height = rows * chh;
+    const g = c.getContext("2d");
+    const fam = '"Inter", "Helvetica Neue", Arial, sans-serif';
+    let fsz = c.height * 0.95; g.font = "800 " + fsz + "px " + fam;
+    const mw = g.measureText("None!").width; if (mw > c.width * 0.94) fsz *= c.width * 0.94 / mw;
+    g.font = "800 " + fsz + "px " + fam; g.textBaseline = "middle"; g.fillStyle = "#fff";
+    const full = g.measureText("None!").width, x0 = (c.width - full) / 2, bangX = x0 + g.measureText("None").width;
+    g.fillText("None!", x0, c.height * 0.54);
+    const data = g.getImageData(0, 0, c.width, c.height).data;
+    const R2 = " .:-=+*#%@";
+    grid = [];
+    for (let r = 0; r < rows; r++) { const line = []; for (let k = 0; k < cols; k++) {
+      let s = 0; for (let yy = 0; yy < chh; yy++) for (let xx = 0; xx < cw; xx++) s += data[((r * chh + yy) * c.width + k * cw + xx) * 4 + 3];
+      const a = s / (cw * chh * 255);
+      const ch = a < 0.06 ? " " : R2[Math.min(R2.length - 1, 1 + Math.floor(a * (R2.length - 1)))];
+      line.push({ ch, acc: (k * cw + cw / 2) > bangX - 2, t: 0 });
+    } grid.push(line); }
+    noneEl.style.fontSize = (w / (cols * 0.6)).toFixed(2) + "px";
+  }
+  function renderNone(now, start, assembling) {
+    let html = "";
+    for (let r = 0; r < rows; r++) {
+      for (let k = 0; k < cols; k++) {
+        const cell = grid[r][k];
+        if (cell.ch === " ") { html += " "; continue; }
+        if (assembling && now - start < cell.t) html += '<span class="s">' + esc(rnd(GLYPHS)) + "</span>";
+        else html += cell.acc ? '<span class="a">' + esc(cell.ch) + "</span>" : esc(cell.ch);
+      }
+      if (r < rows - 1) html += "\n";
+    }
+    noneEl.innerHTML = html;
+  }
+  function assemble() {
+    if (!grid) return;
+    if (RM) { renderNone(0, 0, false); noneDone = true; return; }
+    cancelAnimationFrame(noneRaf);
+    for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) grid[r][k].t = (k / cols) * 520 + Math.random() * 480;
+    const start = performance.now();
+    const step = (now) => {
+      renderNone(now, start, true);
+      if (now - start < 1050) noneRaf = requestAnimationFrame(step); else { renderNone(now, start, false); noneDone = true; }
+    };
+    noneRaf = requestAnimationFrame(step);
+  }
+  function typePostsCmd(done) {
+    const cmd = "ls -la ./posts", P = '<span class="p-user">asphyxia@sjtu</span><span class="p-sym">:</span><span class="p-path">~/blog</span><span class="p-sym">$ </span>';
+    const tail = '\n<span class="out-dim">total 0</span>\n<span class="out-dim">&gt;&gt;&gt; print(posts)</span>';
+    if (RM) { postsCmd.innerHTML = P + cmd + tail; done(); return; }
+    let i = 0;
+    const s = () => { i++; postsCmd.innerHTML = P + esc(cmd.slice(0, i)) + (i < cmd.length ? '<span class="cursor"></span>' : "");
+      if (i < cmd.length) setTimeout(s, 32); else setTimeout(() => { postsCmd.innerHTML = P + cmd + tail; done(); }, 180); };
+    s();
+  }
+  let postsStarted = false;
+  function startPosts() {
+    if (postsStarted) return; postsStarted = true;
+    typePostsCmd(() => { assemble(); setTimeout(() => { postsAfter.style.visibility = "visible"; }, RM ? 0 : 1000); });
+  }
+  fontsReady.then(() => {
+    buildNone();
+    noneEl.innerHTML = ""; // blank until reached
+    if (RM || !("IntersectionObserver" in window)) { startPosts(); return; }
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { startPosts(); io.disconnect(); } }, { threshold: 0.35 });
+    io.observe(noneWrap);
+  });
+  noneWrap.addEventListener("mouseenter", () => { if (noneDone) assemble(); });
+  noneWrap.addEventListener("click", () => { if (noneDone) assemble(); });
+  if (!RM) setInterval(() => {
+    if (!noneDone || document.hidden) return;
+    noneEl.classList.remove("glitch"); void noneEl.offsetWidth; noneEl.classList.add("glitch");
+  }, 3800);
+
+  /* ---------- footer wave ---------- */
+  const waveEl = document.getElementById("wave"), waveT = document.getElementById("wave-t");
+  let wCols = 100; const WROWS = 11;
+  function sizeWave() { const w = waveEl.clientWidth || 800; const fs = 11; wCols = Math.max(40, Math.floor(w / (fs * 0.6))); }
+  function drawWave(t) {
+    const tt = t / 1000, xi = 0.13 + 0.04 * Math.sin(tt * 0.45), kF = 38 + 4 * Math.sin(tt * 0.21), ph = tt * 1.1;
+    const g = Array.from({ length: WROWS }, () => Array(wCols).fill(" "));
+    const mid = (WROWS - 1) / 2, rowOf = v => Math.max(0, Math.min(WROWS - 1, Math.round(mid - v * mid)));
+    for (let i = 0; i < wCols; i++) g[rowOf(0)][i] = i % 2 ? " " : "·";
+    let prev = null;
+    for (let i = 0; i < wCols; i++) {
+      const x = i / (wCols - 1), eL = Math.exp(-x / xi), eR = Math.exp(-(1 - x) / xi);
+      const env = Math.min(1, eL + eR);
+      const v = eL * Math.sin(kF * x - ph) + eR * Math.sin(kF * (1 - x) - ph);
+      if (env > 0.05) { g[rowOf(env)][i] = g[rowOf(env)][i] === " " ? "." : g[rowOf(env)][i]; g[rowOf(-env)][i] = g[rowOf(-env)][i] === " " ? "." : g[rowOf(-env)][i]; }
+      const r = rowOf(v);
+      if (prev !== null && Math.abs(r - prev) > 1) { const s = Math.sign(r - prev); for (let k = prev + s; k !== r; k += s) g[k][i] = "|"; }
+      const slope = prev === null ? 0 : r - prev;
+      g[r][i] = Math.abs(v) > 0.72 ? "@" : slope < 0 ? "/" : slope > 0 ? "\\" : (Math.abs(v) < 0.04 ? "-" : "~");
+      prev = r;
+    }
+    waveEl.innerHTML = g.map(row => row.map(c => c === "@" ? '<span class="pk">@</span>' : c === "\\" ? "\\" : c).join("")).join("\n");
+    waveT.textContent = "t = " + tt.toFixed(2) + " ħ/Δ · ξ = " + xi.toFixed(3) + " L";
+  }
+  let waveVisible = false, lastWave = 0;
+  function waveLoop(t) { if (waveVisible && !document.hidden && t - lastWave > 60) { drawWave(t); lastWave = t; } requestAnimationFrame(waveLoop); }
+  sizeWave(); drawWave(0);
+  if (!RM) { requestAnimationFrame(waveLoop);
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => { waveVisible = es[0].isIntersecting; }).observe(waveEl); else waveVisible = true; }
+
+  /* resize */
+  let rz;
+  addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => {
+    sizePlanet(); sizeBg(); sizeWave(); if (RM) { drawPlanet(0); drawBg(); } drawWave(performance.now());
+    if (grid) { buildNone(); if (noneDone) renderNone(0, 0, false); }
+  }, 150); });
+})();
 </script>
 </body>
 </html>
-
